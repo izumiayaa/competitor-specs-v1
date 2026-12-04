@@ -1,0 +1,24 @@
+{
+ "id": "mx8qpdnh-t67w",
+ "brand": "嚦咕",
+ "name": "尊爵館商城",
+ "type": "商城",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8qpdnh-t67w/mx8qppj24yt.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qpdnh-t67w/mx8qppkbtxg.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:47"
+}
