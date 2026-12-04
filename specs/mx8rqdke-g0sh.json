@@ -1,0 +1,30 @@
+{
+ "id": "mx8rqdke-g0sh",
+ "brand": "老子",
+ "name": "新機任務",
+ "type": "任務系統",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8rqdke-g0sh/mx8rr2hqyij.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rqdke-g0sh/mx8rr2i18gv.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rqdke-g0sh/mx8rr2irdxh.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:16"
+}

@@ -365,6 +365,19 @@
   "text": "任務分每日與每週頁籤，玩家可從列表領取已完成任務，或按「去完成」前往未完成項目。   切換每週頁籤後，列表更新累積目標、獎品與「去完成」按鈕。  "
  },
  {
+  "id": "mx8rqdke-g0sh",
+  "brand": "老子",
+  "name": "新機任務",
+  "type": "任務系統",
+  "tags": [],
+  "summary": "",
+  "date": "2026-12-04",
+  "cover": "images/mx8rqdke-g0sh/mx8rr2hqyij.webp",
+  "imgCount": 3,
+  "updated": "2026-12-04 17:16",
+  "text": "        "
+ },
+ {
   "id": "mx8pz1zl-83nb",
   "brand": "包你發",
   "name": "儲值抽卡",
