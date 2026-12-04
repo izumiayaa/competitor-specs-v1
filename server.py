@@ -230,6 +230,33 @@ class Handler(SimpleHTTPRequestHandler):
             rebuild_index()
             push_pending.set()
             return self.send_json({"ok": True, "renamed": n, "meta": meta})
+        if u.path == "/api/rename-brand":
+            # 平台改名：清單與所有該平台的規格一起改；改成已存在的名稱＝合併
+            req = json.loads(self.body().decode("utf-8"))
+            old, new = req.get("old", ""), req.get("new", "").strip()
+            if not old or not new:
+                return self.send_json({"error": "bad name"}, 400)
+            meta_p = os.path.join(DATA, "meta.json")
+            meta = read_json(meta_p, {})
+            brands = meta.get("brands", [])
+            if old in brands:
+                if new in brands:
+                    brands.remove(old)
+                else:
+                    brands[brands.index(old)] = new
+            meta["rev"] = meta.get("rev", 0) + 1
+            write_json(meta_p, meta)
+            n = 0
+            for fn in os.listdir(SPECS):
+                p = os.path.join(SPECS, fn)
+                s = read_json(p, None)
+                if s and s.get("brand") == old:
+                    s["brand"] = new
+                    write_json(p, s)
+                    n += 1
+            rebuild_index()
+            push_pending.set()
+            return self.send_json({"ok": True, "renamed": n, "meta": meta})
         if u.path == "/api/delete":
             sid = q.get("spec", [""])[0]
             if not ID_RE.match(sid):

@@ -332,57 +332,7 @@ function viewType(type) {
   };
 }
 
-/* ---------- 設定：競品順序（存在 meta.json，大家看到的矩陣欄位順序都會跟著變） ---------- */
-function viewSettings() {
-  document.title = '設定｜慶宜的競品規格庫';
-  const known = new Set(S.meta.brands);
-  for (const s of S.index) if (s.brand && !known.has(s.brand)) { S.meta.brands.push(s.brand); known.add(s.brand); }
-  const count = b => S.index.filter(s => s.brand === b).length;
-  const withImg = b => S.index.filter(s => s.brand === b && s.imgCount).length;
-  app.innerHTML = `<div class="settings">
-    <h1 class="page">設定</h1>
-    <div class="sub">競品順序就是覆蓋率矩陣的欄位順序。這裡的修改會存檔並上傳，公開頁也會跟著變。</div>
-    <h2>競品順序</h2>
-    <div class="brandlist">${S.meta.brands.map((b, i) => `
-      <div class="brandrow" draggable="true" data-i="${i}">
-        <span class="grip" title="拖曳排序">⋮⋮</span>
-        <span class="bname">${esc(b)}</span>
-        <span class="bcnt">${count(b)} 份規格・${withImg(b)} 份有圖</span>
-        <button class="btn small" data-mv="-1" data-i="${i}" ${i === 0 ? 'disabled' : ''}>↑</button>
-        <button class="btn small" data-mv="1" data-i="${i}" ${i === S.meta.brands.length - 1 ? 'disabled' : ''}>↓</button>
-        <button class="btn small danger" data-delb="${i}" ${count(b) ? 'disabled title="還有規格，不能刪"' : ''}>刪除</button>
-      </div>`).join('')}
-    </div>
-    <div style="margin-top:10px"><button class="btn" id="addBrand">＋ 新增平台</button></div>
-  </div>`;
-  const commit = async () => { if (await saveMeta()) { pollPush(); viewSettings(); } };
-  $$('[data-mv]').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i, j = i + +b.dataset.mv, a = S.meta.brands;
-    [a[i], a[j]] = [a[j], a[i]]; commit();
-  });
-  $$('[data-delb]').forEach(b => b.onclick = async () => {
-    const i = +b.dataset.delb;
-    if (await ask('這個平台目前沒有任何規格，刪除後會從矩陣和下拉選單中移除。', { title: `刪除平台「${S.meta.brands[i]}」？`, okText: '刪除', danger: true })) { S.meta.brands.splice(i, 1); commit(); }
-  });
-  $('#addBrand').onclick = async () => {
-    const n = (await askText('會加在競品順序的最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' })) || '';
-    if (n && !S.meta.brands.includes(n)) { S.meta.brands.push(n); commit(); }
-  };
-  let from = -1;
-  $$('.brandrow').forEach(row => {
-    row.addEventListener('dragstart', () => { from = +row.dataset.i; row.classList.add('dragging'); });
-    row.addEventListener('dragend', () => row.classList.remove('dragging'));
-    row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('over'); });
-    row.addEventListener('dragleave', () => row.classList.remove('over'));
-    row.addEventListener('drop', e => {
-      e.preventDefault(); e.stopPropagation();
-      const to = +row.dataset.i;
-      if (from < 0 || from === to) return;
-      const [b] = S.meta.brands.splice(from, 1); S.meta.brands.splice(to, 0, b); from = -1; commit();
-    });
-  });
-}
-
+/*__SETTINGS__*/
 /* ---------- 最近更新 ---------- */
 function viewRecent() {
   document.title = '最近更新｜慶宜的競品規格庫';
