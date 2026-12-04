@@ -74,7 +74,7 @@
     "VIP",
     "其他功能",
     "商城",
-    "常駐任務"
+    "任務系統"
    ]
   },
   {
@@ -96,5 +96,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 18
+ "rev": 19
 }
