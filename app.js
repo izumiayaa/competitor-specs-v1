@@ -523,8 +523,67 @@ function shareUrl(id) {
   const base = S.edit && S.meta.pagesUrl ? S.meta.pagesUrl.replace(/\/?$/, '/') : location.href.split('#')[0];
   return base + '#/spec/' + id;
 }
+/* 手動關聯：自己指定「這兩份其實是同一個東西」，雙向；在網頁最底下（自動推薦之前） */
+function relatedHTML(spec) {
+  const rel = (spec.related || []).map(id => S.index.find(x => x.id === id)).filter(Boolean);
+  if (!rel.length && !S.edit) return '';
+  const card = x => S.edit
+    ? `<div class="relcard">${cardHTML(x)}<button class="relx" data-id="${x.id}" title="取消關聯">×</button></div>`
+    : cardHTML(x);
+  const brands = S.meta.brands.filter(b => S.index.some(x => x.brand === b && x.id !== spec.id));
+  const picker = S.edit ? `
+    <div class="relpick">
+      <span class="label">＋ 關聯到</span>
+      <select id="relBrand"><option value="">平台</option>${brands.map(b => `<option ${b === spec.brand ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+      <span class="sep">›</span><select id="relType" disabled><option value="">類別</option></select>
+      <span class="sep">›</span><select id="relSpec" disabled><option value="">規格名稱</option></select>
+      <button class="btn primary small" id="relAdd" disabled>關聯</button>
+    </div>` : '';
+  return `<section class="similar related"><h2>手動關聯的規格${rel.length ? `<span class="cnt">${rel.length}</span>` : ''}</h2>
+    ${rel.length ? `<div class="cards">${rel.map(card).join('')}</div>` : '<div class="relempty">還沒有關聯。換皮、改名或同一個東西，可以在這裡手動連起來，兩邊頁面都會顯示。</div>'}
+    ${picker}</section>`;
+}
+function bindRelated(spec) {
+  if (!S.edit) return;
+  const relate = async (other, on) => {
+    const r = await fetch('api/relate', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ a: spec.id, b: other, on }) });
+    if (!r.ok) return toast('關聯失敗');
+    pollPush(); toast(on ? '已關聯，兩邊頁面都會顯示' : '已取消關聯');
+    viewSpec(spec.id, true);
+  };
+  $$('.relx').forEach(b => b.onclick = async e => {
+    e.preventDefault();
+    const x = S.index.find(i => i.id === b.dataset.id);
+    if (await ask(`兩邊頁面都會拿掉這個關聯，規格本身不會刪。`, { title: `取消和「${x ? x.brand + '｜' + x.name : ''}」的關聯？`, okText: '取消關聯', cancelText: '保留' })) relate(b.dataset.id, false);
+  });
+  const rb = $('#relBrand'), rt = $('#relType'), rs = $('#relSpec'), add = $('#relAdd');
+  const taken = new Set([spec.id, ...(spec.related || [])]);
+  const pool = () => S.index.filter(x => x.brand === rb.value && !taken.has(x.id));
+  const fillTypes = () => {
+    const list = pool(), types = new Set(list.map(x => x.type || '（未分類）'));
+    const groups = S.meta.types.map(g => [g.group, g.items.filter(t => types.has(t))]).filter(([, it]) => it.length);
+    const loose = [...types].filter(t => !S.meta.types.some(g => g.items.includes(t)));
+    if (loose.length) groups.push(['其他', loose]);
+    const cnt = t => list.filter(x => (x.type || '（未分類）') === t).length;
+    rt.innerHTML = `<option value="">類別</option>` + groups.map(([g, it]) =>
+      `<optgroup label="${esc(g)}">${it.map(t => `<option value="${esc(t)}" ${t === spec.type ? 'selected' : ''}>${esc(t)}（${cnt(t)}）</option>`).join('')}</optgroup>`).join('');
+    rt.disabled = !rb.value || !groups.length;
+    if (rb.value && !groups.length) rt.innerHTML = '<option value="">這個平台沒有可關聯的規格</option>';
+    fillSpecs();
+  };
+  const fillSpecs = () => {
+    const list = pool().filter(x => (x.type || '（未分類）') === rt.value).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+    rs.innerHTML = `<option value="">規格名稱</option>` + list.map(x => `<option value="${x.id}">${esc(x.name)}${x.imgCount ? '' : '（無截圖）'}</option>`).join('');
+    rs.disabled = !rt.value; add.disabled = true;
+  };
+  rb.onchange = fillTypes; rt.onchange = fillSpecs;
+  rs.onchange = () => { add.disabled = !rs.value; };
+  add.onclick = () => rs.value && relate(rs.value, true);
+  fillTypes();
+}
 function similarHTML(spec) {
-  const others = S.index.filter(x => x.id !== spec.id);
+  const others = S.index.filter(x => x.id !== spec.id && !(spec.related || []).includes(x.id));
   const score = x => (x.type && x.type === spec.type ? 3 : 0) + (x.tags || []).filter(t => (spec.tags || []).includes(t)).length;
   const pick = list => list.map(x => [x, score(x)]).filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1] || (b[0].imgCount - a[0].imgCount)).slice(0, 12).map(([x]) => x);
@@ -568,8 +627,10 @@ async function viewSpec(id) {
       ${s.summary ? `<div class="summary">${esc(s.summary)}</div>` : ''}
     </div>
     <div class="blocks">${(s.blocks || []).map(blockView).join('') || '<div class="notice">這份規格還沒有內容</div>'}</div>
+    ${relatedHTML(s)}
     ${similarHTML(s)}
   </div>`;
+  bindRelated(s);
   $('#copyLink').onclick = () => {
     const url = shareUrl(s.id);
     navigator.clipboard.writeText(url).then(() =>

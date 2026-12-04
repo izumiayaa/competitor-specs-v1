@@ -206,6 +206,20 @@ a.grouptag:hover { filter: brightness(1.1); }
 .similar { margin-top: 36px; }
 .similar h2 { font-size: 16px; margin: 0 0 10px; }
 .similar + .similar { margin-top: 24px; }
+/* 手動關聯 */
+.related { border-top: 1px solid var(--line); padding-top: 22px; }
+.related h2 .cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; vertical-align: 2px; }
+.relempty { color: var(--ink-3); font-size: 13px; }
+.relcard { position: relative; }
+.relcard > .card { height: 100%; }
+.relx { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: none; border-radius: 999px; background: rgba(35, 34, 31, .72); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .12s; }
+.relcard:hover .relx, .relx:focus-visible { opacity: 1; }
+.relx:hover { background: #b3261e; }
+.relpick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 10px 12px; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
+.relpick .label { color: var(--ink-2); font-size: 13px; font-weight: 500; margin-right: 2px; }
+.relpick .sep { color: var(--ink-3); }
+.relpick select { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; max-width: 260px; }
+.relpick select:disabled { color: var(--ink-3); background: var(--line-2); }
 
 /* ---------- 編輯 ---------- */
 .editing .block { border-color: #e9c9bf; }

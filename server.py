@@ -268,6 +268,24 @@ class Handler(SimpleHTTPRequestHandler):
             rebuild_index()
             push_pending.set()
             return self.send_json({"ok": True, "renamed": n, "meta": meta})
+        if u.path == "/api/relate":
+            # 手動關聯：雙向寫進兩份規格的 related，不動「最後更新」時間
+            req = json.loads(self.body().decode("utf-8"))
+            a, b, on = req.get("a", ""), req.get("b", ""), bool(req.get("on", True))
+            if not ID_RE.match(a) or not ID_RE.match(b) or a == b:
+                return self.send_json({"error": "bad id"}, 400)
+            paths = [os.path.join(SPECS, x + ".json") for x in (a, b)]
+            specs = [read_json(p, None) for p in paths]
+            if None in specs:
+                return self.send_json({"error": "not found"}, 404)
+            for s, other, p in ((specs[0], b, paths[0]), (specs[1], a, paths[1])):
+                rel = [x for x in s.get("related", []) if x != other]
+                if on:
+                    rel.append(other)
+                s["related"] = rel
+                write_json(p, s)
+            push_pending.set()
+            return self.send_json({"ok": True, "related": specs[0]["related"]})
         if u.path == "/api/delete":
             sid = q.get("spec", [""])[0]
             if not ID_RE.match(sid):
@@ -280,6 +298,12 @@ class Handler(SimpleHTTPRequestHandler):
                 for fn in os.listdir(d):
                     os.remove(os.path.join(d, fn))
                 os.rmdir(d)
+            for fn in os.listdir(SPECS):  # 把別份規格對它的手動關聯一起拿掉
+                p2 = os.path.join(SPECS, fn)
+                s2 = read_json(p2, None)
+                if s2 and sid in s2.get("related", []):
+                    s2["related"] = [x for x in s2["related"] if x != sid]
+                    write_json(p2, s2)
             rebuild_index()
             push_pending.set()
             return self.send_json({"ok": True})
