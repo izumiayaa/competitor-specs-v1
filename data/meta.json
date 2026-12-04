@@ -51,7 +51,7 @@
    "items": [
     "聚寶盆",
     "累積儲值",
-    "轉盤類",
+    "儲值抽東西",
     "七日優惠禮",
     "一番賞",
     "階段禮包",
@@ -89,5 +89,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 2
+ "rev": 3
 }
