@@ -1,0 +1,60 @@
+{
+ "id": "mx8teb7m-s30w",
+ "brand": "豪神",
+ "name": "火箭升空",
+ "type": "指定時間領獎",
+ "tags": [],
+ "summary": "每日登入+整點在線獲得燃料，指定時間在線獲得超級燃料+連續登入三天",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tga9xbwc.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgaa6vku.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgaagmtm.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgaauycb.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgab6rrj.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgabi0xb.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgabsf1i.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8teb7m-s30w/mx8tgac7170.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 18:03"
+}
