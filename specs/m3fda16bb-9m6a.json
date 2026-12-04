@@ -11,7 +11,7 @@
  "blocks": [
   {
    "t": "md",
-   "md": "威力　｜　星星　｜　彩虹"
+   "md": "威力　｜　星星　｜　彩虹\n魚機：星光/特色/魚樂"
   },
   {
    "t": "pair",
@@ -54,8 +54,30 @@
    "img": "images/m3fda16bb-9m6a/a12b36569okh.webp",
    "side": "",
    "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 差分（2026-12-04）\n- 新增了新手教學"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/mx8q5cn5ekn.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/mx8q5cnso05.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/mx8q5cp4o9n.webp",
+   "side": "",
+   "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 16:31"
 }
