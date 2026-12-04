@@ -209,7 +209,7 @@ const groupOf = type => (S.meta.types.find(g => g.items.includes(type)) || {}).g
 async function addGroup() {
   const g = (await askText('輸入新大類的名稱', '', { title: '新增大類', okText: '新增', placeholder: '例如：節慶' })) || '';
   if (!g) return '';
-  if (!S.meta.types.some(x => x.group === g)) { S.meta.types.push({ group: g, items: [] }); await saveMeta(); }
+  if (!S.meta.types.some(x => x.group === g)) { S.meta.types.push({ group: g, items: [] }); if (!await saveMeta()) return ''; }
   return g;
 }
 async function addType(group) {
@@ -219,7 +219,7 @@ async function addType(group) {
   if (other && other.group !== group) { toast(`「${n}」已經在「${other.group}」底下`, 3000); return n; }
   let grp = S.meta.types.find(x => x.group === group);
   if (!grp) { grp = { group, items: [] }; S.meta.types.push(grp); }
-  if (!grp.items.includes(n)) { grp.items.push(n); await saveMeta(); }
+  if (!grp.items.includes(n)) { grp.items.push(n); if (!await saveMeta()) return ''; }
   return n;
 }
 function typeOptions(cur) {
@@ -283,7 +283,8 @@ function viewType(type) {
     if (g === '__new') { g = await addGroup(); if (!g) { e.target.value = ''; return; } }
     S.meta.types.forEach(x => { x.items = x.items.filter(t => t !== type); });
     S.meta.types.find(x => x.group === g).items.push(type);
-    await saveMeta(); pollPush();
+    if (!await saveMeta()) return;
+    pollPush();
     toast(`「${type}」已移到大類「${g}」`);
     viewType(type);
   };
@@ -353,7 +354,7 @@ function viewSettings() {
     </div>
     <div style="margin-top:10px"><button class="btn" id="addBrand">＋ 新增平台</button></div>
   </div>`;
-  const commit = async () => { await saveMeta(); pollPush(); viewSettings(); };
+  const commit = async () => { if (await saveMeta()) { pollPush(); viewSettings(); } };
   $$('[data-mv]').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, j = i + +b.dataset.mv, a = S.meta.brands;
     [a[i], a[j]] = [a[j], a[i]]; commit();
@@ -542,7 +543,11 @@ function bindEditor() {
   $('#fBrand').onchange = async e => {
     if (e.target.value === '__add') {
       const n = (await askText('會加在競品順序的最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' })) || '';
-      if (n) { if (!S.meta.brands.includes(n)) { S.meta.brands.push(n); await saveMeta(); } d.brand = n; }
+      if (n) {
+        let ok = true;
+        if (!S.meta.brands.includes(n)) { S.meta.brands.push(n); ok = await saveMeta(); }
+        if (ok) d.brand = n;
+      }
       markDirty(); return renderEditor();
     }
     d.brand = e.target.value; markDirty();
@@ -670,7 +675,7 @@ async function saveMeta() {
     S.meta = (await r.json()).meta;
     await dialog('平台／分類清單在別的頁面改過了，這個頁面拿到的是舊版。剛才的修改沒有存，已經換成最新的清單，請再做一次。',
       { title: '清單已更新', okText: '知道了', cancelText: null });
-    route();
+    if (S.draft && document.body.classList.contains('editing')) renderEditor(); else route();  // 編輯中不重載，保住草稿
     return false;
   }
   if (!r.ok) { toast('平台／類型清單存檔失敗'); return false; }
