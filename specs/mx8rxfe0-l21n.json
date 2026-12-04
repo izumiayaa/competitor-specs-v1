@@ -1,0 +1,36 @@
+{
+ "id": "mx8rxfe0-l21n",
+ "brand": "老子",
+ "name": "紅包狂歡",
+ "type": "指定時間領獎",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8rxfe0-l21n/mx8rykapkvw.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rxfe0-l21n/mx8rykb25wk.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rxfe0-l21n/mx8rykbizsi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rxfe0-l21n/mx8rykcbevg.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:21"
+}
