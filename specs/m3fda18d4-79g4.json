@@ -6,9 +6,28 @@
  "tags": [
   "二幣"
  ],
- "summary": "",
+ "summary": "下BAR有入口可以進入休閒館，休閒館的遊戲似乎不常更新",
  "date": "",
- "blocks": [],
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda18d4-79g4/mx8q8k21c30.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d4-79g4/mx8q8k2qhds.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d4-79g4/mx8q8k3dkb9.webp",
+   "side": "甚至休閒館的商城還是舊的商城XD",
+   "below": ""
+  }
+ ],
  "source": "舊表目錄匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 16:33"
 }
