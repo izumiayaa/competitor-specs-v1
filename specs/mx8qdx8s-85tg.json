@@ -1,0 +1,30 @@
+{
+ "id": "mx8qdx8s-85tg",
+ "brand": "嚦咕",
+ "name": "許願禮",
+ "type": "押注抽獎",
+ "tags": [],
+ "summary": "押注會掉落抽數，可以抽獎勵",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8qdx8s-85tg/mx8qgps1rw3.webp",
+   "side": "居然有抽獎保底\n抽獎之餘再抽小轉盤\n\n現在他們每個規格都綁魅力值",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qdx8s-85tg/mx8qgpt10kz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qdx8s-85tg/mx8qgpu480w.webp",
+   "side": "加上了累儲規格",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:40"
+}
