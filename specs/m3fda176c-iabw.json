@@ -1,0 +1,21 @@
+{
+ "id": "m3fda176c-iabw",
+ "brand": "老子",
+ "name": "每日補給計畫",
+ "type": "累積儲值",
+ "tags": [
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda176c-iabw/a135b2360ffe.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

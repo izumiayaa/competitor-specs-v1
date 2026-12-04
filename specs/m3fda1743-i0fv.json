@@ -1,0 +1,53 @@
+{
+ "id": "m3fda1743-i0fv",
+ "brand": "包你發",
+ "name": "美味炸物",
+ "type": "養成等待類",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "香包換皮\n\n升等獲得升等點數，使用升等點數解鎖炸物 (押注送寶箱)\n炸物有專屬的獎勵及等待時間 (留存)\n\n將已解鎖的炸物放在製作台製作，製作完畢後可獲得專屬獎勵\n領取後會自動進行下一次製作\n老虎機贏分達指定單把贏分門檻，可縮短炸物製作時間\n\n根據VIP等級獲得每日禮 (免費金幣)\n贏分門檻以1:1為準 (體驗聽1:100的玩家會自動換算回1:1)\n\n儲值購買\n1. 擴充製作台數量到3個!!\n2. 自動領取\n3. 直接購買炸物"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a125e10e8sql.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a1260839bfvv.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a12625d6bokz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a1264009ahgi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a1267434ewxi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1743-i0fv/a126a7e52lty.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

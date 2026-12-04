@@ -1,0 +1,40 @@
+{
+ "id": "m3fda16a1-dm17",
+ "brand": "嚦咕",
+ "name": "外贈狂歡禮",
+ "type": "押注達標返水",
+ "tags": [
+  "返水",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16a1-dm17/a12419f52rcy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16a1-dm17/a12439fb0hoo.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16a1-dm17/a12441341aed.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16a1-dm17/a12461376ntf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

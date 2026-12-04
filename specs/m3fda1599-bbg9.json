@@ -1,0 +1,35 @@
+{
+ "id": "m3fda1599-bbg9",
+ "brand": "嚦咕",
+ "name": "回歸禮遇",
+ "type": "回歸任務",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "任務全是押注阿\n\n明天才可以領"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1599-bbg9/a115f156dsam.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1599-bbg9/a11627c18fdi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1599-bbg9/a116712d0ulc.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m3fda156e-fq6g",
+ "brand": "王牌",
+ "name": "推薦好友",
+ "type": "人拉人",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "各獎勵最多20份\n\n玩家手機綁定\nLV5\nLV15\nLV30\nLV50\nLV75\nLV100\n\n押注升等"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda156e-fq6g/a114b46e5oxn.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

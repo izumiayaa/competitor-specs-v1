@@ -1,0 +1,34 @@
+{
+ "id": "m3fda17bc-vx8q",
+ "brand": "嚦咕",
+ "name": "暴富轉盤",
+ "type": "轉盤類",
+ "tags": [
+  "抽獎",
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17bc-vx8q/a137a3653rwe.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17bc-vx8q/a137c5195rkf.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17bc-vx8q/a137d5485hzz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

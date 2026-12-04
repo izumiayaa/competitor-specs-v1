@@ -1,0 +1,33 @@
+{
+ "id": "m3fda16c6-p6b3",
+ "brand": "王牌",
+ "name": "扭蛋機",
+ "type": "扭蛋機",
+ "tags": [
+  "抽獎"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16c6-p6b3/a12c51072zav.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c6-p6b3/a12c6e643tso.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c6-p6b3/a12c7e1c7ovz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

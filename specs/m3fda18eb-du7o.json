@@ -1,0 +1,25 @@
+{
+ "id": "m3fda18eb-du7o",
+ "brand": "老子",
+ "name": "活動檔期一覽",
+ "type": "活動檔期一覽",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda18eb-du7o/a140bfa75duz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18eb-du7o/a140ef16awiq.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

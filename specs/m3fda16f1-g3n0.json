@@ -1,0 +1,22 @@
+{
+ "id": "m3fda16f1-g3n0",
+ "brand": "豪神",
+ "name": "賓果幸運星",
+ "type": "押注抽獎",
+ "tags": [
+  "抽獎",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16f1-g3n0/a12df7073tmd.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m3fda17c3-r3ww",
+ "brand": "王牌",
+ "name": "七日優惠禮",
+ "type": "七日優惠禮",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "2026/05/08討論\n其實期望值很高\n買了一天就會想全部領完的沉默成本心理\n比起付費規格，更像留存規格\n\n王牌1:1000\nNICK試算\nD1\nD2\nD3\nD4\nD5\nD6\nD7\n售價\ntotal\n\n猜測機率\n\ni 17e\n\nSEA禮包試算　｜　售價　｜　19.9 RM\n價值\nD1　｜　金幣\nD2　｜　金幣\nD3　｜　金幣\nD4　｜　金幣\nD5　｜　金幣\nD6　｜　金幣\nD7　｜　禮包"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17c3-r3ww/a13863aefanc.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

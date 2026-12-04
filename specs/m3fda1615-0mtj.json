@@ -1,0 +1,19 @@
+{
+ "id": "m3fda1615-0mtj",
+ "brand": "嚦咕",
+ "name": "寶石商城",
+ "type": "實體兌換商城",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1615-0mtj/a120519d5hwi.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

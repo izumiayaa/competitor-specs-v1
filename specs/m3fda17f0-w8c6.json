@@ -1,0 +1,61 @@
+{
+ "id": "m3fda17f0-w8c6",
+ "brand": "王牌",
+ "name": "一番賞",
+ "type": "一番賞",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13cd8f11xgo.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13cf5a59ewm.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d06961qcv.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d1caffayi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d2b906tbi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d38f88pvh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d43624ilh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17f0-w8c6/a13d4db7aexw.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m3fda1747-9uqh",
+ "brand": "老子",
+ "name": "孵蛋",
+ "type": "養成等待類",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "香包換皮"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1747-9uqh/a12743dbduda.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

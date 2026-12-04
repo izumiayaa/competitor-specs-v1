@@ -1,0 +1,25 @@
+{
+ "id": "m3fda1727-rhdc",
+ "brand": "豪神",
+ "name": "開運派對",
+ "type": "格子地圖",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1727-rhdc/a11d05a3bzrg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1727-rhdc/a11d28121yrh.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

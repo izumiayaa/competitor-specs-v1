@@ -1,0 +1,19 @@
+{
+ "id": "o40047d82-zktl",
+ "brand": "豪神",
+ "name": "新機贈幣+轉盤",
+ "type": "免費贈幣",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/o40047d82-zktl/a118a79fdohf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 00:00",
+ "source": "舊表匯入"
+}

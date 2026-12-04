@@ -1,0 +1,35 @@
+{
+ "id": "m3fda18e2-32uu",
+ "brand": "包你發",
+ "name": "通行證",
+ "type": "通行證",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "包你發"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18e2-32uu/a1303c32cjdn.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18e2-32uu/a1306b580grd.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18e2-32uu/a13091144xuq.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

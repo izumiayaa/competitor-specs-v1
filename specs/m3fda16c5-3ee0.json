@@ -1,0 +1,45 @@
+{
+ "id": "m3fda16c5-3ee0",
+ "brand": "老子",
+ "name": "扭蛋機",
+ "type": "扭蛋機",
+ "tags": [
+  "抽獎"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/a12b6926apqe.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/a12b89932pif.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/a12ba313enxg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/a12bacc20nkr.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/a12bcd299vfs.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

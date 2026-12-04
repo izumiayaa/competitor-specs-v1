@@ -1,0 +1,22 @@
+{
+ "id": "m3fda1709-7m2h",
+ "brand": "錢街",
+ "name": "九宮格",
+ "type": "押注抽獎",
+ "tags": [
+  "抽獎",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1709-7m2h/a12e1f61anlp.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

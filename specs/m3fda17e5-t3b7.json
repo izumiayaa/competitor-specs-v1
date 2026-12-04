@@ -1,0 +1,29 @@
+{
+ "id": "m3fda17e5-t3b7",
+ "brand": "豪神",
+ "name": "七日優惠禮抽獎",
+ "type": "次日付費",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "豪神-七日優惠禮"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17e5-t3b7/a13bac222mvd.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17e5-t3b7/a13be221ebjk.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "m3fda1773-lmwy",
+ "brand": "嚦咕",
+ "name": "累儲送獎券(BP)",
+ "type": "累積儲值",
+ "tags": [
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1773-lmwy/a1369a472byb.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1773-lmwy/a136cb8f0sfg.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

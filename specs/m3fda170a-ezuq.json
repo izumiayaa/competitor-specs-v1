@@ -1,0 +1,43 @@
+{
+ "id": "m3fda170a-ezuq",
+ "brand": "包你發",
+ "name": "強化百分百",
+ "type": "道具卡強化",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda170a-ezuq/a12d3c444wcz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda170a-ezuq/a12d5313csdx.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda170a-ezuq/a12d5fc3army.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda170a-ezuq/a12d6e0a7xmj.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda170a-ezuq/a12d8510ceei.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

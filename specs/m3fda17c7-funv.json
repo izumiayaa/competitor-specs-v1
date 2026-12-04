@@ -1,0 +1,19 @@
+{
+ "id": "m3fda17c7-funv",
+ "brand": "豪神",
+ "name": "無限禮包",
+ "type": "階段禮包",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17c7-funv/a1399739anta.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

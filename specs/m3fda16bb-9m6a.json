@@ -1,0 +1,61 @@
+{
+ "id": "m3fda16bb-9m6a",
+ "brand": "包你發",
+ "name": "幸運扭蛋",
+ "type": "扭蛋機",
+ "tags": [
+  "抽獎"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "威力　｜　星星　｜　彩虹"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12a86127ego.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12ab7e59hlk.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12ae88f4svn.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12aef352qyf.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12b0654cpsm.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12b1e35eikk.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16bb-9m6a/a12b36569okh.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

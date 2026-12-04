@@ -1,0 +1,59 @@
+{
+ "id": "m3fda15cc-bd7m",
+ "brand": "王牌",
+ "name": "公會改版",
+ "type": "公會",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "王牌 (改版前)"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15cc-bd7m/a118d26b4mcq.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15cc-bd7m/a118fc8c1don.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 王牌-公會改版（舊表「公會」分頁）"
+  },
+  {
+   "t": "md",
+   "md": "王牌 (改版後)"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15cc-bd7m/a1191fd71rlv.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 王牌公會改版（舊表「其他」分頁）"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15cc-bd7m/a13d76eb0geg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15cc-bd7m/a13d81d8eikd.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

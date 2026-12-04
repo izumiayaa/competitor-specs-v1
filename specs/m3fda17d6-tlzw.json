@@ -1,0 +1,25 @@
+{
+ "id": "m3fda17d6-tlzw",
+ "brand": "老子",
+ "name": "限時直升",
+ "type": "等級直升包",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17d6-tlzw/a13a4ec8ebqf.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17d6-tlzw/a13a7125bihy.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,634 @@
+/* 競品規格庫：同一份網頁，GitHub Pages 上唯讀；用 server.py 在本機開啟時可編輯。 */
+'use strict';
+
+const S = {
+  edit: false,
+  meta: { brands: [], types: [], tags: [], pagesUrl: '' },
+  index: [],
+  tagFilter: new Set(),
+  q: '',
+  // 編輯中
+  draft: null, isNew: false, pending: {}, active: -1, replaceIdx: -1, dirty: false,
+  skipHash: false, lastHash: location.hash,
+};
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const app = $('#app');
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function md(text) {
+  if (!text || !text.trim()) return '';
+  if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(text, { gfm: true, breaks: true }));
+  return esc(text).replace(/\n/g, '<br>');
+}
+async function getJSON(url, fallback) {
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now());
+    if (!r.ok) return fallback;
+    return await r.json();
+  } catch { return fallback; }
+}
+function toast(msg, ms = 2200) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, ms);
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+
+/* ---------- 資料 ---------- */
+function brandOrder() {
+  const list = [...S.meta.brands];
+  for (const s of S.index) if (s.brand && !list.includes(s.brand)) list.push(s.brand);
+  return list;
+}
+function typeGroups() {
+  const groups = S.meta.types.map(g => ({ group: g.group, items: [...g.items] }));
+  const known = new Set(groups.flatMap(g => g.items));
+  const extra = [...new Set(S.index.map(s => s.type || '（未分類）'))].filter(t => !known.has(t));
+  if (extra.length) groups.push({ group: '未分類', items: extra });
+  return groups;
+}
+function allTags() {
+  const set = new Set(S.meta.tags);
+  for (const s of S.index) (s.tags || []).forEach(t => set.add(t));
+  return [...set];
+}
+function matches(s) {
+  for (const t of S.tagFilter) if (!(s.tags || []).includes(t)) return false;
+  if (!S.q) return true;
+  const hay = [s.brand, s.name, s.type, s.summary, s.text, ...(s.tags || [])].join(' ').toLowerCase();
+  return S.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+const filtering = () => S.q || S.tagFilter.size;
+
+function cardHTML(s) {
+  return `<a class="card" href="#/spec/${s.id}">
+    <div class="thumb">${s.cover ? `<img loading="lazy" src="${esc(s.cover)}" alt="">` : '尚無截圖'}</div>
+    <div class="body">
+      <div class="brand">${esc(s.brand)}${s.type ? ' · ' + esc(s.type) : ''}</div>
+      <div class="name">${esc(s.name)}</div>
+      ${s.summary ? `<div class="sum">${esc(s.summary)}</div>` : ''}
+      ${(s.tags || []).length ? `<div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    </div></a>`;
+}
+
+/* ---------- 路由 ---------- */
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1) || '/');
+  const parts = h.split('/').filter(Boolean);
+  $$('.top nav a').forEach(a => a.classList.toggle('on',
+    (a.dataset.nav === 'home' && parts.length === 0) || a.dataset.nav === parts[0]));
+  window.scrollTo(0, 0);
+  document.body.classList.remove('editing');
+  if (parts[0] === 'spec' && parts[1]) return viewSpec(parts[1]);
+  if (parts[0] === 'type' && parts[1]) return viewType(parts.slice(1).join('/'));
+  if (parts[0] === 'recent') return viewRecent();
+  if (parts[0] === 'edit' && parts[1] && S.edit) return startEdit(parts[1]);
+  if (parts[0] === 'new' && S.edit) return startNew();
+  return viewHome();
+}
+window.addEventListener('hashchange', () => {
+  if (S.skipHash) { S.skipHash = false; return; }
+  if (S.dirty && !confirm('還有未上傳的修改，確定要離開嗎？')) {
+    S.skipHash = true; location.hash = S.lastHash; return;
+  }
+  S.dirty = false;
+  S.lastHash = location.hash;
+  route();
+});
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- 首頁：覆蓋率矩陣 ---------- */
+function viewHome() {
+  document.title = '競品規格庫';
+  const brands = brandOrder();
+  const groups = typeGroups();
+  const shown = S.index.filter(matches);
+  let rows = '';
+  for (const g of groups) {
+    let body = '';
+    for (const type of g.items) {
+      const inType = S.index.filter(s => (s.type || '（未分類）') === type);
+      const hits = inType.filter(matches);
+      if (filtering() && !hits.length) continue;
+      let cells = '';
+      for (const b of brands) {
+        const list = inType.filter(s => s.brand === b);
+        if (!list.length) { cells += '<td class="empty"></td>'; continue; }
+        cells += '<td>' + list.map(s => {
+          const cls = ['cell-item', s.imgCount ? '' : 'noimg', filtering() ? (matches(s) ? 'hit' : 'dim') : ''].join(' ');
+          return `<a class="${cls}" href="#/spec/${s.id}" title="${esc(s.summary || s.name)}">${esc(s.name)}</a>`;
+        }).join('') + '</td>';
+      }
+      const brandCnt = new Set(inType.map(s => s.brand)).size;
+      body += `<tr><th class="rowh"><a href="#/type/${encodeURIComponent(type)}">${esc(type)}</a><span class="cnt">${brandCnt}/${brands.length}</span></th>${cells}</tr>`;
+    }
+    if (body) rows += `<tr class="group"><th colspan="${brands.length + 1}">${esc(g.group)}</th></tr>` + body;
+  }
+  const tags = allTags();
+  app.innerHTML = `
+    <div class="filters">
+      <span class="label">機制標籤</span>
+      ${tags.map(t => `<button class="chip ${S.tagFilter.has(t) ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}
+      ${S.tagFilter.size ? '<button class="chip add" data-clear>清除</button>' : ''}
+      <span class="stat">${filtering() ? `符合 ${shown.length} 筆 / ` : ''}共 ${S.index.length} 份規格、${brands.length} 個平台　·　格子內灰字＝還沒有截圖；點類型名稱可並排比較</span>
+    </div>
+    <div class="matrix-wrap"><table class="matrix">
+      <thead><tr><th class="rowh">功能類型</th>${brands.map(b => `<th>${esc(b)}</th>`).join('')}</tr></thead>
+      <tbody>${rows || `<tr><td colspan="${brands.length + 1}" class="notice">沒有符合的規格</td></tr>`}</tbody>
+    </table></div>`;
+  $$('.chip[data-tag]').forEach(c => c.onclick = () => {
+    const t = c.dataset.tag; S.tagFilter.has(t) ? S.tagFilter.delete(t) : S.tagFilter.add(t); viewHome();
+  });
+  const clr = $('[data-clear]'); if (clr) clr.onclick = () => { S.tagFilter.clear(); viewHome(); };
+}
+
+/* ---------- 分類樹工具 ---------- */
+const groupOf = type => (S.meta.types.find(g => g.items.includes(type)) || {}).group || '';
+async function addGroup() {
+  const g = (prompt('新大類名稱') || '').trim();
+  if (!g) return '';
+  if (!S.meta.types.some(x => x.group === g)) { S.meta.types.push({ group: g, items: [] }); await saveMeta(); }
+  return g;
+}
+async function addType(group) {
+  const n = (prompt(`在「${group}」底下新增子類別，名稱：`) || '').trim();
+  if (!n) return '';
+  const other = S.meta.types.find(g => g.items.includes(n));
+  if (other && other.group !== group) { toast(`「${n}」已經在「${other.group}」底下`, 3000); return n; }
+  let grp = S.meta.types.find(x => x.group === group);
+  if (!grp) { grp = { group, items: [] }; S.meta.types.push(grp); }
+  if (!grp.items.includes(n)) { grp.items.push(n); await saveMeta(); }
+  return n;
+}
+function typeOptions(cur) {
+  return S.meta.types.map(g => `<optgroup label="${esc(g.group)}">${g.items
+    .map(t => `<option ${t === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('');
+}
+
+/* ---------- 類型頁：並排比較（編輯模式可批次整理） ---------- */
+function viewType(type) {
+  document.title = type + '｜競品規格庫';
+  if (S.selType !== type) { S.sel = new Set(); S.selType = type; }
+  const order = brandOrder();
+  const list = S.index.filter(s => (s.type || '（未分類）') === type && matches(s))
+    .sort((a, b) => order.indexOf(a.brand) - order.indexOf(b.brand));
+  const have = new Set(list.map(s => s.brand));
+  const missing = order.filter(b => !have.has(b));
+  const group = groupOf(type);
+  const tools = S.edit ? `
+    <div class="typetools">
+      <div class="row">
+        <span class="label">大類</span><b>${esc(group || '未分類')}</b>
+        <select id="moveGroup"><option value="">移到別的大類…</option>
+          ${S.meta.types.filter(g => g.group !== group).map(g => `<option>${esc(g.group)}</option>`).join('')}
+          <option value="__new">＋ 新大類…</option></select>
+        ${type !== '（未分類）' ? '<button class="btn small" id="renameType">子類別改名</button>' : ''}
+      </div>
+      <div class="row">
+        <span class="label">批次整理</span>
+        <button class="btn small" id="selAll">${list.length && list.every(s => S.sel.has(s.id)) ? '取消全選' : '全選'}</button>
+        <span>已選 <b id="selCount">${S.sel.size}</b> 份，移到</span>
+        <select id="moveTo"><option value="">— 選子類別 —</option>${typeOptions('')}<option value="__new">＋ 新子類別…</option></select>
+        <button class="btn primary small" id="doMove">移動</button>
+      </div>
+    </div>` : '';
+  const card = s => S.edit
+    ? `<div class="selcard ${S.sel.has(s.id) ? 'sel' : ''}" data-id="${s.id}"><input type="checkbox" ${S.sel.has(s.id) ? 'checked' : ''} title="勾選後可批次移動">${cardHTML(s)}</div>`
+    : cardHTML(s);
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${esc(group || '未分類')} ›</div>
+    <h1 class="page">${esc(type)}</h1>
+    <div class="sub">${have.size} 個平台有做，共 ${list.length} 份規格${missing.length ? `　·　沒做：${missing.map(esc).join('、')}` : ''}</div>
+    ${tools}
+    <div class="cards">${list.map(card).join('') || '<div class="notice">沒有規格</div>'}</div>`;
+  if (!S.edit) return;
+
+  $$('.selcard input').forEach(cb => cb.onchange = () => {
+    const id = cb.closest('.selcard').dataset.id;
+    cb.checked ? S.sel.add(id) : S.sel.delete(id);
+    cb.closest('.selcard').classList.toggle('sel', cb.checked);
+    $('#selCount').textContent = S.sel.size;
+  });
+  $('#selAll').onclick = () => {
+    const all = list.every(s => S.sel.has(s.id));
+    list.forEach(s => all ? S.sel.delete(s.id) : S.sel.add(s.id));
+    viewType(type);
+  };
+  $('#moveTo').onchange = async e => {
+    if (e.target.value !== '__new') return;
+    const g = prompt('新子類別要放在哪個大類？現有：' + S.meta.types.map(x => x.group).join('、'), group || '');
+    if (!g || !g.trim()) { e.target.value = ''; return; }
+    const n = await addType(g.trim());
+    viewType(type);
+    if (n) $('#moveTo').value = n;
+  };
+  $('#doMove').onclick = async () => {
+    const to = $('#moveTo').value;
+    if (!S.sel.size) return toast('先勾選要移動的規格');
+    if (!to || to === '__new') return toast('選要移到哪個子類別');
+    if (to === type) return toast('已經在這個子類別了');
+    if (!confirm(`把 ${S.sel.size} 份規格從「${type}」移到「${to}」？`)) return;
+    const r = await fetch('api/batch-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: [...S.sel], type: to }) });
+    if (!r.ok) return toast('移動失敗');
+    const { moved } = await r.json();
+    S.sel = new Set(); await loadIndex(); pollPush();
+    toast(`已移動 ${moved} 份到「${to}」`);
+    viewType(type);
+  };
+  $('#moveGroup').onchange = async e => {
+    let g = e.target.value;
+    if (!g) return;
+    if (g === '__new') { g = await addGroup(); if (!g) { e.target.value = ''; return; } }
+    S.meta.types.forEach(x => { x.items = x.items.filter(t => t !== type); });
+    S.meta.types.find(x => x.group === g).items.push(type);
+    await saveMeta(); pollPush();
+    toast(`「${type}」已移到大類「${g}」`);
+    viewType(type);
+  };
+  const rn = $('#renameType');
+  if (rn) rn.onclick = async () => {
+    const n = (prompt(`「${type}」改名為：（若改成已存在的子類別，就等於合併）`, type) || '').trim();
+    if (!n || n === type) return;
+    const r = await fetch('api/rename-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ old: type, new: n }) });
+    if (!r.ok) return toast('改名失敗');
+    const res = await r.json();
+    S.meta = res.meta; await loadIndex(); pollPush();
+    toast(`已改名，更新了 ${res.renamed} 份規格`);
+    location.hash = '#/type/' + encodeURIComponent(n);
+  };
+}
+
+/* ---------- 最近更新 ---------- */
+function viewRecent() {
+  document.title = '最近更新｜競品規格庫';
+  const list = S.index.filter(matches).sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).slice(0, 150);
+  app.innerHTML = `<h1 class="page">最近更新</h1><div class="sub">依最後修改時間排序</div>
+    <div class="list-recent">${list.map(s => `<a href="#/spec/${s.id}"><span class="t">${esc(s.updated || '')}</span><span>${esc(s.brand)}</span><span><b>${esc(s.name)}</b>　<span class="t">${esc(s.type)}</span></span><span class="t">${s.imgCount} 張截圖</span></a>`).join('')}</div>`;
+}
+
+/* ---------- 規格頁（閱讀） ---------- */
+function shareUrl(id) {
+  const base = S.edit && S.meta.pagesUrl ? S.meta.pagesUrl.replace(/\/?$/, '/') : location.href.split('#')[0];
+  return base + '#/spec/' + id;
+}
+function similarHTML(spec) {
+  const others = S.index.filter(x => x.id !== spec.id);
+  const score = x => (x.type && x.type === spec.type ? 3 : 0) + (x.tags || []).filter(t => (spec.tags || []).includes(t)).length;
+  const pick = list => list.map(x => [x, score(x)]).filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1] || (b[0].imgCount - a[0].imgCount)).slice(0, 12).map(([x]) => x);
+  const otherBrand = pick(others.filter(x => x.brand !== spec.brand));
+  const sameBrand = pick(others.filter(x => x.brand === spec.brand));
+  let h = '';
+  if (otherBrand.length) h += `<section class="similar"><h2>其他平台的相似功能</h2><div class="cards">${otherBrand.map(cardHTML).join('')}</div></section>`;
+  if (sameBrand.length) h += `<section class="similar"><h2>${esc(spec.brand)} 的同類規格（查換皮）</h2><div class="cards">${sameBrand.map(cardHTML).join('')}</div></section>`;
+  return h;
+}
+function blockView(b) {
+  if (b.t === 'pair') {
+    return `<div class="block pair"><div class="pairgrid">
+      <div class="imgbox">${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="">` : ''}</div>
+      <div class="md">${md(b.side)}</div></div>
+      ${b.below && b.below.trim() ? `<div class="below md">${md(b.below)}</div>` : ''}</div>`;
+  }
+  return `<div class="block md">${md(b.md)}</div>`;
+}
+async function viewSpec(id) {
+  const s = await getJSON('specs/' + id + '.json', null);
+  if (!s) { app.innerHTML = '<div class="notice">找不到這份規格</div>'; return; }
+  document.title = `${s.brand}｜${s.name}`;
+  app.innerHTML = `<div class="spec">
+    <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${s.type ? `<a href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : '未分類'}</div>
+    <div class="spec-head">
+      <div class="row1">
+        <div class="title"><div class="brandline">${esc(s.brand)}</div><h1>${esc(s.name)}</h1></div>
+        <div class="actions">
+          <button class="btn" id="copyLink">複製連結</button>
+          ${S.edit ? `<a class="btn primary" href="#/edit/${s.id}">編輯</a>` : ''}
+        </div>
+      </div>
+      <div class="meta">
+        ${s.date ? `<span>截圖日期 ${esc(s.date)}</span>` : ''}
+        ${s.updated ? `<span>最後更新 ${esc(s.updated)}</span>` : ''}
+        <span>${(s.blocks || []).filter(b => b.img).length} 張截圖</span>
+      </div>
+      ${(s.tags || []).length ? `<div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      ${s.summary ? `<div class="summary">${esc(s.summary)}</div>` : ''}
+    </div>
+    <div class="blocks">${(s.blocks || []).map(blockView).join('') || '<div class="notice">這份規格還沒有內容</div>'}</div>
+    ${similarHTML(s)}
+  </div>`;
+  $('#copyLink').onclick = () => {
+    const url = shareUrl(s.id);
+    navigator.clipboard.writeText(url).then(() =>
+      toast(S.edit && !S.meta.pagesUrl ? '尚未設定 GitHub Pages 網址，先複製本機連結' : '已複製連結'));
+  };
+}
+
+/* ---------- 編輯 ---------- */
+async function startEdit(id) {
+  const s = await getJSON('specs/' + id + '.json', null);
+  if (!s) { app.innerHTML = '<div class="notice">找不到這份規格</div>'; return; }
+  S.draft = structuredClone(s); S.isNew = false; S.editGroup = groupOf(s.type);
+  S.pending = {}; S.active = -1; S.replaceIdx = -1; S.dirty = false;
+  renderEditor();
+}
+function startNew() {
+  S.draft = { id: newId(), brand: '', name: '', type: '', tags: [], summary: '', date: today(), blocks: [] };
+  S.isNew = true; S.editGroup = ''; S.pending = {}; S.active = -1; S.replaceIdx = -1; S.dirty = false;
+  renderEditor();
+}
+const markDirty = () => { S.dirty = true; const h = $('.savebar .hint'); if (h) h.textContent = '有未上傳的修改'; };
+
+function imgSrc(img) { return img.startsWith('pending:') ? S.pending[img.slice(8)].url : img; }
+
+function mdField(i, f, placeholder) {
+  const v = S.draft.blocks[i][f] || '';
+  return `<div class="mdedit md" data-i="${i}" data-f="${f}">${md(v) || `<span class="empty">${esc(placeholder)}</span>`}</div>`;
+}
+function blockEdit(b, i) {
+  const tools = `<div class="blk-tools">
+    <button class="btn small" data-act="up" data-i="${i}" title="上移">↑</button>
+    <button class="btn small" data-act="down" data-i="${i}" title="下移">↓</button>
+    <button class="btn small danger" data-act="del" data-i="${i}" title="刪除區塊">✕</button></div>`;
+  const cls = 'block ' + (b.t === 'pair' ? 'pair' : 'md') + (i === S.active ? ' active' : '');
+  if (b.t === 'pair') {
+    const left = b.img
+      ? `<div class="imgbox"><img src="${esc(imgSrc(b.img))}" alt=""></div>
+         <div style="margin-top:6px"><button class="btn small" data-act="replace" data-i="${i}">${S.replaceIdx === i ? '請按 Ctrl+V 貼上新圖…' : '換圖'}</button></div>`
+      : `<div class="paste-target" data-act="focus" data-i="${i}">點一下這裡，再按 Ctrl+V 貼上截圖<br>（也可以把圖片拖進來）</div>`;
+    return `<div class="${cls}" data-i="${i}"><span class="blk-kind">圖文區塊</span>${tools}
+      <div class="pairgrid"><div>${left}</div><div>${mdField(i, 'side', '右側說明：點這裡輸入（支援 Markdown）')}</div></div>
+      <div class="below">${mdField(i, 'below', '下方補充：點這裡輸入（選填）')}</div></div>`;
+  }
+  return `<div class="${cls}" data-i="${i}"><span class="blk-kind">文字區塊</span>${tools}${mdField(i, 'md', '點這裡輸入 Markdown')}</div>`;
+}
+function renderEditor() {
+  const d = S.draft;
+  document.body.classList.add('editing');
+  document.title = (S.isNew ? '新增規格' : '編輯：' + d.name) + '｜競品規格庫';
+  const tags = [...new Set([...allTags(), ...d.tags])];
+  app.innerHTML = `<div class="spec">
+    <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${S.isNew ? '新增規格' : '編輯規格'}</div>
+    <div class="spec-head">
+      <div class="form">
+        <label>競品</label>
+        <div class="inline"><select id="fBrand"><option value="">— 選擇平台 —</option>
+          ${brandOrder().map(b => `<option ${b === d.brand ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+          <option value="__add">＋ 新增平台…</option></select></div>
+        <label>大類</label>
+        <div class="inline"><select id="fGroup"><option value="">— 選大類 —</option>
+          ${S.meta.types.map(g => `<option ${g.group === S.editGroup ? 'selected' : ''}>${esc(g.group)}</option>`).join('')}
+          <option value="__add">＋ 新增大類…</option></select></div>
+        <label>子類別</label>
+        <div class="inline"><select id="fType" ${S.editGroup ? '' : 'disabled'}><option value="">${S.editGroup ? '— 選子類別 —' : '先選大類'}</option>
+          ${(S.meta.types.find(g => g.group === S.editGroup) || { items: [] }).items.map(t => `<option ${t === d.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+          ${S.editGroup ? '<option value="__add">＋ 新增子類別…</option>' : ''}</select></div>
+        <label>規格名稱</label><input type="text" id="fName" value="${esc(d.name)}" placeholder="例如：幸運扭蛋" list="nameList">
+        <label>機制標籤</label>
+        <div class="filters" style="margin:0">${tags.map(t => `<button class="chip ${d.tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}
+          <button class="chip add" id="addTag">＋ 新標籤</button></div>
+        <label>簡介</label><textarea id="fSummary" rows="2" placeholder="一兩句話：玩法、門檻、獎勵（會顯示在卡片和相似功能索引）">${esc(d.summary)}</textarea>
+        <label>截圖日期</label><input type="date" id="fDate" value="${esc(d.date)}" style="width:180px">
+      </div>
+      <datalist id="nameList">${[...new Set(S.index.map(s => s.name))].map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    </div>
+    <div class="blocks">${d.blocks.map(blockEdit).join('')}
+      <div class="addbar">
+        <button class="btn" data-add="pair">＋ 圖文區塊</button>
+        <button class="btn" data-add="md">＋ 文字區塊</button>
+        <button class="btn" data-add="diff">＋ 差分分隔線</button>
+        <span>　在頁面任何地方按 Ctrl+V 貼圖，會自動新增一個圖文區塊</span>
+      </div>
+    </div>
+  </div>
+  <div class="savebar">
+    <span class="hint">${S.dirty ? '有未上傳的修改' : '修改後按「確認上傳」才會存檔'}</span>
+    ${S.isNew ? '' : '<button class="btn danger" id="delSpec">刪除這份規格</button>'}
+    <button class="btn" id="cancel">取消</button>
+    <button class="btn primary" id="save">確認上傳</button>
+  </div>`;
+  bindEditor();
+}
+function bindEditor() {
+  const d = S.draft;
+  $('#fName').oninput = e => { d.name = e.target.value; markDirty(); };
+  $('#fSummary').oninput = e => { d.summary = e.target.value; markDirty(); };
+  $('#fDate').oninput = e => { d.date = e.target.value; markDirty(); };
+  $('#fName').onchange = () => {
+    // 選到既有名稱時，帶入功能類型與標籤
+    const hit = S.index.find(s => s.name === d.name && s.id !== d.id);
+    if (hit && !d.type) { d.type = hit.type; S.editGroup = groupOf(hit.type); d.tags = [...new Set([...d.tags, ...(hit.tags || [])])]; renderEditor(); }
+  };
+  $('#fBrand').onchange = async e => {
+    if (e.target.value === '__add') {
+      const n = (prompt('新平台名稱') || '').trim();
+      if (n) { if (!S.meta.brands.includes(n)) { S.meta.brands.push(n); await saveMeta(); } d.brand = n; }
+      markDirty(); return renderEditor();
+    }
+    d.brand = e.target.value; markDirty();
+  };
+  $('#fGroup').onchange = async e => {
+    let g = e.target.value;
+    if (g === '__add') g = await addGroup();
+    if (g !== S.editGroup) { S.editGroup = g; if (groupOf(d.type) !== g) d.type = ''; markDirty(); }
+    renderEditor();
+  };
+  $('#fType').onchange = async e => {
+    if (e.target.value === '__add') {
+      const n = await addType(S.editGroup);
+      if (n) { d.type = n; S.editGroup = groupOf(n) || S.editGroup; }
+      markDirty(); return renderEditor();
+    }
+    d.type = e.target.value; markDirty();
+  };
+  $$('.spec-head .chip[data-tag]').forEach(c => c.onclick = () => {
+    const t = c.dataset.tag; d.tags = d.tags.includes(t) ? d.tags.filter(x => x !== t) : [...d.tags, t];
+    c.classList.toggle('on'); markDirty();
+  });
+  $('#addTag').onclick = async () => {
+    const n = (prompt('新標籤（例如：二幣、短暫提高押注段）') || '').trim();
+    if (!n) return;
+    if (!S.meta.tags.includes(n)) { S.meta.tags.push(n); await saveMeta(); }
+    if (!d.tags.includes(n)) d.tags.push(n);
+    markDirty(); renderEditor();
+  };
+  $$('.block[data-i]').forEach(el => el.addEventListener('mousedown', () => setActive(+el.dataset.i)));
+  $$('[data-act]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const i = +b.dataset.i, act = b.dataset.act, bl = d.blocks;
+    if (act === 'up' && i > 0) { [bl[i - 1], bl[i]] = [bl[i], bl[i - 1]]; S.active = i - 1; }
+    else if (act === 'down' && i < bl.length - 1) { [bl[i + 1], bl[i]] = [bl[i], bl[i + 1]]; S.active = i + 1; }
+    else if (act === 'del') { if (!confirm('刪除這個區塊？')) return; bl.splice(i, 1); S.active = -1; }
+    else if (act === 'replace') { S.replaceIdx = S.replaceIdx === i ? -1 : i; S.active = i; return renderEditor(); }
+    else if (act === 'focus') { setActive(i); toast('現在按 Ctrl+V 貼上截圖'); return; }
+    else return;
+    markDirty(); renderEditor();
+  });
+  $$('[data-add]').forEach(b => b.onclick = () => {
+    const k = b.dataset.add;
+    const blk = k === 'pair' ? { t: 'pair', img: '', side: '', below: '' }
+      : k === 'diff' ? { t: 'md', md: `---\n### 差分（${today()}）\n- ` }
+      : { t: 'md', md: '' };
+    d.blocks.push(blk); S.active = d.blocks.length - 1; markDirty(); renderEditor();
+    if (blk.t === 'md') openMd($(`.mdedit[data-i="${S.active}"]`));
+    $(`.block[data-i="${S.active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  $$('.mdedit').forEach(el => el.onclick = () => openMd(el));
+  $$('.imgbox img').forEach(img => img.onclick = () => openLightbox(img.src));
+  $('#save').onclick = save;
+  $('#cancel').onclick = () => {
+    if (S.dirty && !confirm('放棄這次的修改？')) return;
+    S.dirty = false; S.skipHash = true;
+    location.hash = S.isNew ? '#/' : '#/spec/' + d.id; S.lastHash = location.hash; route();
+  };
+  const del = $('#delSpec');
+  if (del) del.onclick = async () => {
+    if (!confirm(`確定刪除「${d.brand}｜${d.name}」？截圖也會一起刪除。`)) return;
+    const r = await fetch('api/delete?spec=' + d.id, { method: 'POST' });
+    if (!r.ok) return toast('刪除失敗');
+    S.dirty = false; await loadIndex(); pollPush(); location.hash = '#/';
+  };
+}
+function setActive(i) {
+  S.active = i;
+  $$('.block[data-i]').forEach(el => el.classList.toggle('active', +el.dataset.i === i));
+}
+function openMd(el) {
+  if (!el || el.tagName === 'TEXTAREA') return;
+  const i = +el.dataset.i, f = el.dataset.f;
+  const ta = document.createElement('textarea');
+  ta.className = 'mdarea'; ta.value = S.draft.blocks[i][f] || '';
+  ta.dataset.i = i; ta.dataset.f = f;
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.max(80, ta.scrollHeight + 4) + 'px'; };
+  ta.oninput = () => { S.draft.blocks[i][f] = ta.value; markDirty(); grow(); };
+  ta.onblur = () => {
+    const div = document.createElement('div');
+    div.className = 'mdedit md'; div.dataset.i = i; div.dataset.f = f;
+    const ph = f === 'side' ? '右側說明：點這裡輸入（支援 Markdown）' : f === 'below' ? '下方補充：點這裡輸入（選填）' : '點這裡輸入 Markdown';
+    div.innerHTML = md(ta.value) || `<span class="empty">${ph}</span>`;
+    div.onclick = () => openMd(div);
+    ta.replaceWith(div);
+  };
+  el.replaceWith(ta); setActive(i); grow(); ta.focus();
+}
+
+/* 貼圖 / 拖曳 */
+async function toWebp(blob) {
+  const bmp = await createImageBitmap(blob);
+  const max = 2400, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(b => res(b || blob), 'image/webp', 0.86));
+}
+async function addImage(file) {
+  const blob = await toWebp(file);
+  const key = Math.random().toString(36).slice(2, 10);
+  S.pending[key] = { blob, url: URL.createObjectURL(blob) };
+  const ref = 'pending:' + key, bl = S.draft.blocks;
+  if (S.replaceIdx >= 0 && bl[S.replaceIdx]) { bl[S.replaceIdx].img = ref; S.active = S.replaceIdx; S.replaceIdx = -1; }
+  else if (bl[S.active] && bl[S.active].t === 'pair' && !bl[S.active].img) { bl[S.active].img = ref; }
+  else {
+    const at = S.active >= 0 ? S.active + 1 : bl.length;
+    bl.splice(at, 0, { t: 'pair', img: ref, side: '', below: '' }); S.active = at;
+  }
+  markDirty(); renderEditor();
+  $(`.block[data-i="${S.active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+document.addEventListener('paste', e => {
+  if (!S.draft || !document.body.classList.contains('editing')) return;
+  const files = [...(e.clipboardData?.items || [])].filter(it => it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
+  if (!files.length) return;
+  e.preventDefault();
+  files.reduce((p, f) => p.then(() => addImage(f)), Promise.resolve());
+});
+document.addEventListener('dragover', e => { if (document.body.classList.contains('editing')) e.preventDefault(); });
+document.addEventListener('drop', e => {
+  if (!document.body.classList.contains('editing')) return;
+  e.preventDefault();
+  const files = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/'));
+  files.reduce((p, f) => p.then(() => addImage(f)), Promise.resolve());
+});
+
+async function saveMeta() {
+  const r = await fetch('api/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S.meta) });
+  if (!r.ok) toast('平台／類型清單存檔失敗');
+}
+async function save() {
+  const d = S.draft;
+  if (!d.brand) return toast('請先選競品');
+  if (!d.name.trim()) return toast('請填規格名稱');
+  const btn = $('#save'); btn.disabled = true; btn.textContent = '上傳中…';
+  try {
+    for (const b of d.blocks) {
+      if (b.img && b.img.startsWith('pending:')) {
+        const key = b.img.slice(8);
+        const name = Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.webp';
+        const r = await fetch(`api/image?spec=${d.id}&name=${name}`, { method: 'POST', body: S.pending[key].blob });
+        if (!r.ok) throw new Error('圖片上傳失敗');
+        b.img = (await r.json()).path;
+      }
+    }
+    d.name = d.name.trim();
+    const r = await fetch('api/spec', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (!r.ok) throw new Error('存檔失敗');
+    S.dirty = false; S.pending = {};
+    await loadIndex(); pollPush();
+    toast('已存檔，正在上傳到 GitHub…');
+    location.hash = '#/spec/' + d.id;
+  } catch (err) {
+    toast(err.message || '存檔失敗', 4000);
+    btn.disabled = false; btn.textContent = '確認上傳';
+  }
+}
+
+/* 上傳狀態 */
+function pollPush() {
+  const el = $('#pushStatus'); const started = Date.now() / 1000;
+  clearInterval(pollPush.t);
+  el.className = 'push'; el.textContent = '上傳中…';
+  pollPush.t = setInterval(async () => {
+    const st = await getJSON('api/push-status', null);
+    if (!st || st.status === 'pushing' || st.time < started) return;
+    clearInterval(pollPush.t);
+    el.className = 'push ' + st.status; el.textContent = st.message;
+    el.title = st.message;
+  }, 1500);
+}
+
+/* 燈箱 */
+function openLightbox(src) { const lb = $('#lightbox'); $('img', lb).src = src; lb.hidden = false; }
+$('#lightbox').onclick = () => { $('#lightbox').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
+app.addEventListener('click', e => {
+  const img = e.target.closest('.blocks .imgbox img');
+  if (img && !document.body.classList.contains('editing')) openLightbox(img.src);
+});
+
+/* 搜尋 */
+$('#search').addEventListener('input', e => {
+  S.q = e.target.value.trim();
+  const p = location.hash.slice(2).split('/')[0];
+  if (['', 'type', 'recent'].includes(p)) route();
+  else if (!S.dirty) location.hash = '#/';
+});
+
+/* 啟動 */
+async function loadIndex() { S.index = await getJSON('data/index.json', []); }
+(async function init() {
+  const [meta, ping] = await Promise.all([getJSON('data/meta.json', null), getJSON('api/ping', null)]);
+  if (meta) S.meta = meta;
+  S.edit = !!(ping && ping.edit);
+  await loadIndex();
+  const badge = $('#modeBadge');
+  badge.textContent = S.edit ? '本機編輯模式' : '唯讀';
+  badge.classList.toggle('edit', S.edit);
+  $('#newSpec').hidden = !S.edit;
+  $('#newSpec').onclick = () => { location.hash = '#/new'; };
+  route();
+})();

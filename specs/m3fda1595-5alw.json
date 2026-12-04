@@ -1,0 +1,31 @@
+{
+ "id": "m3fda1595-5alw",
+ "brand": "王牌",
+ "name": "王牌回歸",
+ "type": "回歸任務",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1595-5alw/a117009f3rlw.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1595-5alw/a1172d746opg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1595-5alw/a1175d340myt.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

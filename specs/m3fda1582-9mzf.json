@@ -1,0 +1,31 @@
+{
+ "id": "m3fda1582-9mzf",
+ "brand": "嚦咕",
+ "name": "推廣有禮",
+ "type": "人拉人",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1582-9mzf/a114d51f2aop.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1582-9mzf/a114f6e92qkh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1582-9mzf/a1150d0a2rop.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

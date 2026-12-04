@@ -1,0 +1,23 @@
+{
+ "id": "o40052092-c4qx",
+ "brand": "星城",
+ "name": "最近遊玩",
+ "type": "其他功能",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "每天第一次上線時顯示"
+  },
+  {
+   "t": "pair",
+   "img": "images/o40052092-c4qx/a1407a4e2dhn.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 00:00",
+ "source": "舊表匯入"
+}

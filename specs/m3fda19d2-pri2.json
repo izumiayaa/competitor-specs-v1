@@ -1,0 +1,25 @@
+{
+ "id": "m3fda19d2-pri2",
+ "brand": "天狐宴",
+ "name": "月卡",
+ "type": "月卡",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda19d2-pri2/a13b20fe6beg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda19d2-pri2/a13b26f3fglw.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

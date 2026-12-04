@@ -1,0 +1,57 @@
+{
+ "id": "m3fda1770-7c0x",
+ "brand": "嚦咕",
+ "name": "金字塔探秘",
+ "type": "累積儲值",
+ "tags": [
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a135da5deysx.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a135fdb9ajpz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a1360b1fezhu.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a13618db7nsl.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a1363af8arap.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a1365b580hsh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1770-7c0x/a1367b4a1soo.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

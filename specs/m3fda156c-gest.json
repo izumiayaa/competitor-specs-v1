@@ -1,0 +1,41 @@
+{
+ "id": "m3fda156c-gest",
+ "brand": "老子",
+ "name": "揪友同樂",
+ "type": "人拉人",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "分享碼： 每位玩家擁有一組專屬邀請碼，可分享給 7 天以上未登入 的老玩家。\n達成條件： 受邀玩家上線並達成指定之「押注條件」。\n領獎抽獎： 受邀玩家領取獎勵後，邀請者可獲得「同樂轉盤券」進行抽獎。\n\n註：若受邀玩家輸入邀請碼，雙方皆可獲得轉盤券。\n註：完成首次活動後，若玩家再次超過 30 天未上線，可再次進行「歡迎活動」。\n\n押注計算限制： * 全遊戲的「對押」或「預注」行為不列入押注計算。\n「Evolution」 與 「棋牌」 類遊戲的押注額以 0.5 倍 計算。"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda156c-gest/a114123f5chg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda156c-gest/a1143f438kyl.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda156c-gest/a1146bc5bafr.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda156c-gest/a11490c99gxo.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

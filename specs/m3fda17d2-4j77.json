@@ -1,0 +1,23 @@
+{
+ "id": "m3fda17d2-4j77",
+ "brand": "嚦咕",
+ "name": "新遊獎池禮包",
+ "type": "階段禮包",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "可以先送道具卡"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17d2-4j77/a13a07697wib.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

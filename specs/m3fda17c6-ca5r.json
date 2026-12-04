@@ -1,0 +1,29 @@
+{
+ "id": "m3fda17c6-ca5r",
+ "brand": "豪神",
+ "name": "七日優惠禮",
+ "type": "七日優惠禮",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17c6-ca5r/a1383d8c3kib.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 豪神-七日優惠禮（舊表「月卡」分頁）"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17c6-ca5r/a13b814dfmri.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

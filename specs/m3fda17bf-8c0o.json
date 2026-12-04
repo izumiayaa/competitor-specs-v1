@@ -1,0 +1,22 @@
+{
+ "id": "m3fda17bf-8c0o",
+ "brand": "錢街",
+ "name": "優惠輪盤",
+ "type": "轉盤類",
+ "tags": [
+  "抽獎",
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17bf-8c0o/a137412edgpy.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

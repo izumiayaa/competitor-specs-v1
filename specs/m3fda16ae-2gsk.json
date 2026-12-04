@@ -1,0 +1,19 @@
+{
+ "id": "m3fda16ae-2gsk",
+ "brand": "豪神",
+ "name": "挑戰領魔卡",
+ "type": "任務",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16ae-2gsk/a12a5a297gck.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

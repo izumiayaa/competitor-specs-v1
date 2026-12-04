@@ -1,0 +1,33 @@
+{
+ "id": "m3fda16c8-or0q",
+ "brand": "嚦咕",
+ "name": "繽紛扭蛋禮",
+ "type": "扭蛋機",
+ "tags": [
+  "抽獎"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16c8-or0q/a12bf2876ota.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c8-or0q/a12c119dentu.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c8-or0q/a12c2cf8cxqt.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

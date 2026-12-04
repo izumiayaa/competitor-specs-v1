@@ -1,0 +1,29 @@
+{
+ "id": "m3fda1713-n5cg",
+ "brand": "豪神",
+ "name": "神龍獻豪禮",
+ "type": "集字",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "+瓜分獎池"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1713-n5cg/a11afeed6vzp.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1713-n5cg/a11b28ec6iqs.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

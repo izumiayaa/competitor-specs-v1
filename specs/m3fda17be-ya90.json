@@ -1,0 +1,34 @@
+{
+ "id": "m3fda17be-ya90",
+ "brand": "嚦咕",
+ "name": "驚喜抽抽樂",
+ "type": "轉盤類",
+ "tags": [
+  "抽獎",
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17be-ya90/a138ce234rhh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17be-ya90/a138edc13lab.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17be-ya90/a1390cea7yua.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

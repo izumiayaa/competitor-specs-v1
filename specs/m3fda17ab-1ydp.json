@@ -1,0 +1,34 @@
+{
+ "id": "m3fda17ab-1ydp",
+ "brand": "老子",
+ "name": "金幣小瑪莉",
+ "type": "轉盤類",
+ "tags": [
+  "抽獎",
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17ab-1ydp/a1392caf2bnw.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17ab-1ydp/a1394cefdqsa.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17ab-1ydp/a1395882bigv.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "m3fda175b-voc0",
+ "brand": "包你發",
+ "name": "短時競賽",
+ "type": "組隊競賽",
+ "tags": [
+  "排行競爭"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "包你發-組隊競賽"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a133fd9a6soq.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a13421f47jjx.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a13432761rvy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a13464161auf.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a13496f2apix.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a134b9322mij.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda175b-voc0/a134d7421bwf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

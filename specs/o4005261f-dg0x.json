@@ -1,0 +1,23 @@
+{
+ "id": "o4005261f-dg0x",
+ "brand": "嚦咕",
+ "name": "新機操作（麻將）",
+ "type": "新機操作",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "嚦咕麻將\n登入彈窗\n龍虎榜彈窗\n新機龍虎榜\n新機禮包"
+  },
+  {
+   "t": "pair",
+   "img": "images/o4005261f-dg0x/a141d1d0fssq.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 00:00",
+ "source": "舊表匯入"
+}

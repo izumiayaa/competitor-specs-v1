@@ -1,0 +1,28 @@
+{
+ "id": "m3fda1705-m63v",
+ "brand": "豪神",
+ "name": "貴賓積分抽獎",
+ "type": "押注抽獎",
+ "tags": [
+  "抽獎",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1705-m63v/a12fa2911lfi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1705-m63v/a12fd0e41ayt.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "m3fda16d3-pet7",
+ "brand": "老子",
+ "name": "機會與命運",
+ "type": "押注抽獎",
+ "tags": [
+  "抽獎",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16d3-pet7/a12e513ecgar.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16d3-pet7/a12e7663edyh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16d3-pet7/a12e891dcnnk.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16d3-pet7/a12eaae16khy.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

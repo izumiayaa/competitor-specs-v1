@@ -1,0 +1,37 @@
+{
+ "id": "m3fda171e-jore",
+ "brand": "王牌",
+ "name": "賽龍舟",
+ "type": "格子地圖",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda171e-jore/a11db8a69czq.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda171e-jore/a11ddb489qfu.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda171e-jore/a11e050e9oso.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda171e-jore/a11e0f397elj.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

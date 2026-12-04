@@ -1,0 +1,19 @@
+{
+ "id": "m3fda15fd-kxa9",
+ "brand": "王牌",
+ "name": "商城",
+ "type": "實體兌換商城",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda15fd-kxa9/a1202a77fftf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

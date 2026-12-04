@@ -1,0 +1,22 @@
+{
+ "id": "m3fda16ef-cd85",
+ "brand": "王牌",
+ "name": "搖錢樹",
+ "type": "押注抽獎",
+ "tags": [
+  "抽獎",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda16ef-cd85/a130090c6ksz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

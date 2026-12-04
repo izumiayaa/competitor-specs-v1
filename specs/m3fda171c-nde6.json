@@ -1,0 +1,31 @@
+{
+ "id": "m3fda171c-nde6",
+ "brand": "王牌",
+ "name": "不給糖就搗蛋",
+ "type": "格子地圖",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda171c-nde6/a11fcad74jhi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda171c-nde6/a11fedc25suq.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda171c-nde6/a11ff8a51trz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

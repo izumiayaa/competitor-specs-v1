@@ -1,0 +1,34 @@
+{
+ "id": "m3fda169f-f9mn",
+ "brand": "嚦咕",
+ "name": "返利回饋",
+ "type": "押注達標返水",
+ "tags": [
+  "返水",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda169f-f9mn/a123c8e3fgrr.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda169f-f9mn/a123ec3acbef.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda169f-f9mn/a1240c230nza.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

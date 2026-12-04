@@ -1,0 +1,49 @@
+{
+ "id": "o4004d806-5f6b",
+ "brand": "王牌",
+ "name": "抽獎池",
+ "type": "押注抽獎",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12ec0758owt.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12ede6e9zis.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12ef9795sfg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12f05a94ckn.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12f10580dxd.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/o4004d806-5f6b/a12f18890mdd.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 00:00",
+ "source": "舊表匯入"
+}

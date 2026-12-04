@@ -1,0 +1,31 @@
+{
+ "id": "m3fda18d6-v9dz",
+ "brand": "王牌",
+ "name": "銀幣",
+ "type": "二幣",
+ "tags": [
+  "二幣"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda18d6-v9dz/a13ebe31edvy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 王牌-銀幣（舊表「二幣」分頁）"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d6-v9dz/a142636dcjwq.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "m3fda17b7-f8oy",
+ "brand": "王牌",
+ "name": "儲值轉盤",
+ "type": "轉盤類",
+ "tags": [
+  "抽獎",
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17b7-f8oy/a1388bbb8pai.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

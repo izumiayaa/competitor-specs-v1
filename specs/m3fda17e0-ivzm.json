@@ -1,0 +1,31 @@
+{
+ "id": "m3fda17e0-ivzm",
+ "brand": "嚦咕",
+ "name": "月卡訂閱",
+ "type": "月卡",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda17e0-ivzm/a13b3260fyxy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17e0-ivzm/a13b5a38ahtc.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17e0-ivzm/a13b6e89buvb.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

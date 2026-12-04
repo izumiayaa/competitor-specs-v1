@@ -1,0 +1,38 @@
+{
+ "id": "m3fda1683-m30i",
+ "brand": "包你發",
+ "name": "回饋送",
+ "type": "押注達標返水",
+ "tags": [
+  "返水",
+  "押注門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "活動說明：\n活動期間於指定遊戲進行遊戲，總累積押注達到指定門檻，活動結束後將擇優發放獎勵，並於一個工作日內送達玩家信箱"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1683-m30i/a12347467spy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1683-m30i/a12366837uya.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1683-m30i/a12386e58vmw.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

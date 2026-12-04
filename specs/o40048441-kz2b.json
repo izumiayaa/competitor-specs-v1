@@ -1,0 +1,19 @@
+{
+ "id": "o40048441-kz2b",
+ "brand": "嚦咕",
+ "name": "每日登入領好禮",
+ "type": "連續登入",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/o40048441-kz2b/a11a4d862nvf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 00:00",
+ "source": "舊表匯入"
+}

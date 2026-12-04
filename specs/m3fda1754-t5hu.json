@@ -1,0 +1,31 @@
+{
+ "id": "m3fda1754-t5hu",
+ "brand": "王牌",
+ "name": "月兔搗麻糬",
+ "type": "打年獸",
+ "tags": [],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda1754-t5hu/a12937307ayl.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1754-t5hu/a129559efeji.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda1754-t5hu/a12966bcedrh.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}

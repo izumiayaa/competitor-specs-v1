@@ -1,0 +1,25 @@
+{
+ "id": "m3fda176e-udp3",
+ "brand": "豪神",
+ "name": "滿額抽卡包",
+ "type": "累積儲值",
+ "tags": [
+  "儲值門檻"
+ ],
+ "summary": "",
+ "date": "",
+ "blocks": [
+  {
+   "t": "md",
+   "md": "豪神　｜　儲值滿額抽卡包"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda176e-udp3/a1358bc16qxf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "source": "舊表匯入",
+ "updated": "2026-12-04 00:00"
+}
