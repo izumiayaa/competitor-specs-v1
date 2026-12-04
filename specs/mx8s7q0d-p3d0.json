@@ -1,0 +1,24 @@
+{
+ "id": "mx8s7q0d-p3d0",
+ "brand": "王牌",
+ "name": "黑鑽護航助勝金",
+ "type": "押注達標返水",
+ "tags": [],
+ "summary": "3%助勝金，最高15,000,000，要先押到5,000,000金幣",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8s7q0d-p3d0/mx8s9an12mt.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8s7q0d-p3d0/mx8s9anc013.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:30"
+}
