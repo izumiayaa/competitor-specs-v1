@@ -1,0 +1,24 @@
+{
+ "id": "mx8pz1zl-83nb",
+ "brand": "包你發",
+ "name": "儲值抽卡",
+ "type": "儲值抽東西",
+ "tags": [],
+ "summary": "儲值了可以抽遊戲道具卡",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8pz1zl-83nb/mx8q05bel9l.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8pz1zl-83nb/mx8q05cnzu7.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:27"
+}
