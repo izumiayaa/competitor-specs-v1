@@ -1,0 +1,66 @@
+{
+ "id": "mx8rmwd3-gw6l",
+ "brand": "老子",
+ "name": "幸運寶藏",
+ "type": "押注抽獎",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq08lfzu.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq08xsvr.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq09aft1.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq09nzfi.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq09zwhd.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq0afxqg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq0ayvrk.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq0bj34s.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8rmwd3-gw6l/mx8rq0c0ir2.webp",
+   "side": "每日任務原來是這個規格內的任務清單",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:15"
+}
