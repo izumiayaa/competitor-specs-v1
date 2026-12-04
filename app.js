@@ -332,7 +332,154 @@ function viewType(type) {
   };
 }
 
-/*__SETTINGS__*/
+/* ---------- 設定：矩陣的欄（競品）與列（大類／子類別）——順序、名稱、增刪。存在 meta.json，公開頁也會跟著變 ---------- */
+function viewSettings() {
+  document.title = '設定｜慶宜的競品規格庫';
+  const known = new Set(S.meta.brands);
+  for (const s of S.index) if (s.brand && !known.has(s.brand)) { S.meta.brands.push(s.brand); known.add(s.brand); }
+  const bCount = b => S.index.filter(s => s.brand === b).length;
+  const tCount = t => S.index.filter(s => s.type === t).length;
+  const gCount = g => g.items.reduce((n, t) => n + tCount(t), 0);
+  const B = S.meta.brands, G = S.meta.types;
+  const tools = (kind, attrs, first, last, canDel, delTip) => `
+    <button class="btn small" data-act="rename" ${attrs}>改名</button>
+    <button class="btn small" data-act="up" ${attrs} ${first ? 'disabled' : ''}>↑</button>
+    <button class="btn small" data-act="down" ${attrs} ${last ? 'disabled' : ''}>↓</button>
+    <button class="btn small danger" data-act="del" ${attrs} ${canDel ? '' : `disabled title="${delTip}"`}>刪除</button>`;
+
+  app.innerHTML = `<div class="settings">
+    <h1 class="page">設定</h1>
+    <div class="sub">調整覆蓋率矩陣的欄與列。可以拖曳 ⋮⋮ 或按 ↑↓ 排序；改名時，用到這個名稱的規格會一起改。修改會存檔並上傳，公開頁也會跟著變。</div>
+    <div class="settings-grid">
+      <section>
+        <h2>競品（矩陣的欄）</h2>
+        <div class="setlist">${B.map((b, i) => `
+          <div class="setrow" draggable="true" data-kind="brand" data-i="${i}">
+            <span class="grip" title="拖曳排序">⋮⋮</span>
+            <span class="sname">${esc(b)}</span>
+            <span class="scnt">${bCount(b)} 份</span>
+            ${tools('brand', `data-kind="brand" data-i="${i}"`, i === 0, i === B.length - 1, !bCount(b), '還有規格，不能刪')}
+          </div>`).join('')}
+        </div>
+        <button class="btn addbtn" data-act="add" data-kind="brand">＋ 新增平台</button>
+      </section>
+      <section>
+        <h2>功能類型（矩陣的列）</h2>
+        ${G.map((g, gi) => `
+          <div class="setgroup" data-gi="${gi}">
+            <div class="setrow grouprow" draggable="true" data-kind="group" data-gi="${gi}">
+              <span class="grip" title="拖曳排序大類">⋮⋮</span>
+              <span class="grouptag">${esc(g.group)}</span>
+              <span class="scnt">${g.items.length} 個子類別・${gCount(g)} 份</span>
+              ${tools('group', `data-kind="group" data-gi="${gi}"`, gi === 0, gi === G.length - 1, !g.items.length, '底下還有子類別，不能刪')}
+            </div>
+            ${g.items.map((t, ti) => `
+              <div class="setrow itemrow" draggable="true" data-kind="type" data-gi="${gi}" data-ti="${ti}">
+                <span class="grip" title="拖曳排序，也可以拖到別的大類">⋮⋮</span>
+                <span class="sname">${esc(t)}</span>
+                <span class="scnt">${tCount(t)} 份</span>
+                ${tools('type', `data-kind="type" data-gi="${gi}" data-ti="${ti}"`, ti === 0, ti === g.items.length - 1, !tCount(t), '還有規格，不能刪；可先在類型頁把規格移走')}
+              </div>`).join('')}
+            <button class="btn small addsub" data-act="add" data-kind="type" data-gi="${gi}">＋ 子類別</button>
+          </div>`).join('')}
+        <button class="btn addbtn" data-act="add" data-kind="group">＋ 新增大類</button>
+      </section>
+    </div>
+  </div>`;
+
+  const commit = async () => { if (await saveMeta()) { pollPush(); viewSettings(); } };
+  const swap = (a, i, j) => { [a[i], a[j]] = [a[j], a[i]]; };
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) { toast('改名失敗'); return null; }
+    const res = await r.json(); S.meta = res.meta; await loadIndex(); pollPush(); return res;
+  };
+
+  $$('[data-act]', app).forEach(btn => btn.onclick = async () => {
+    const { act, kind } = btn.dataset;
+    const i = +btn.dataset.i, gi = +btn.dataset.gi, ti = +btn.dataset.ti;
+    if (kind === 'brand') {
+      const b = B[i];
+      if (act === 'up') { swap(B, i, i - 1); return commit(); }
+      if (act === 'down') { swap(B, i, i + 1); return commit(); }
+      if (act === 'del') { if (await ask('這個平台目前沒有任何規格，刪除後會從矩陣和下拉選單中移除。', { title: `刪除平台「${b}」？`, okText: '刪除', danger: true })) { B.splice(i, 1); commit(); } return; }
+      if (act === 'add') { const n = await askText('會加在最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' }); if (n && !B.includes(n)) { B.push(n); commit(); } return; }
+      if (act === 'rename') {
+        const n = await askText(`「${b}」的 ${bCount(b)} 份規格會一起改。改成已經存在的平台名稱，就等於把兩個合併。`, b, { title: '平台改名', okText: '改名' });
+        if (!n || n === b) return;
+        const res = await post('api/rename-brand', { old: b, new: n });
+        if (res) { toast(`已改名，更新了 ${res.renamed} 份規格`); viewSettings(); }
+        return;
+      }
+    }
+    if (kind === 'group') {
+      const g = G[gi];
+      if (act === 'up') { swap(G, gi, gi - 1); return commit(); }
+      if (act === 'down') { swap(G, gi, gi + 1); return commit(); }
+      if (act === 'del') { if (await ask('這個大類底下已經沒有子類別。', { title: `刪除大類「${g.group}」？`, okText: '刪除', danger: true })) { G.splice(gi, 1); commit(); } return; }
+      if (act === 'add') { const n = await askText('會加在最下面，之後可以再拖曳調整。', '', { title: '新增大類', okText: '新增', placeholder: '例如：節慶' }); if (n && !G.some(x => x.group === n)) { G.push({ group: n, items: [] }); commit(); } return; }
+      if (act === 'rename') {
+        const n = await askText('大類只是分組，改名不會動到規格本身。', g.group, { title: '大類改名', okText: '改名' });
+        if (!n || n === g.group) return;
+        if (G.some(x => x.group === n)) return toast(`已經有「${n}」這個大類了`, 3000, 'warn');
+        g.group = n; return commit();
+      }
+    }
+    if (kind === 'type') {
+      const g = G[gi];
+      if (act === 'add') {
+        const n = await askText(`會建立在「${g.group}」底下。`, '', { title: '新增子類別', okText: '新增', placeholder: '子類別名稱' });
+        if (!n) return;
+        if (G.some(x => x.items.includes(n))) return toast(`已經有「${n}」這個子類別了`, 3000, 'warn');
+        g.items.push(n); return commit();
+      }
+      const t = g.items[ti];
+      if (act === 'up') { swap(g.items, ti, ti - 1); return commit(); }
+      if (act === 'down') { swap(g.items, ti, ti + 1); return commit(); }
+      if (act === 'del') { if (await ask('這個子類別目前沒有任何規格。', { title: `刪除子類別「${t}」？`, okText: '刪除', danger: true })) { g.items.splice(ti, 1); commit(); } return; }
+      if (act === 'rename') {
+        const n = await askText(`「${t}」的 ${tCount(t)} 份規格會一起改。改成已經存在的子類別名稱，就等於把兩個合併。`, t, { title: '子類別改名', okText: '改名' });
+        if (!n || n === t) return;
+        const res = await post('api/rename-type', { old: t, new: n });
+        if (res) { toast(`已改名，更新了 ${res.renamed} 份規格`); viewSettings(); }
+      }
+    }
+  });
+
+  // 拖曳排序：競品在競品之間；大類在大類之間；子類別可拖到任何子類別前面，或拖到大類標題上（放到該大類最後）
+  let drag = null;
+  $$('.setrow', app).forEach(row => {
+    row.addEventListener('dragstart', e => { drag = { ...row.dataset }; row.classList.add('dragging'); e.stopPropagation(); });
+    row.addEventListener('dragend', () => { row.classList.remove('dragging'); $$('.over', app).forEach(x => x.classList.remove('over')); });
+    const accepts = () => drag && (drag.kind === row.dataset.kind || (drag.kind === 'type' && row.dataset.kind === 'group'));
+    row.addEventListener('dragover', e => { if (accepts()) { e.preventDefault(); row.classList.add('over'); } });
+    row.addEventListener('dragleave', () => row.classList.remove('over'));
+    row.addEventListener('drop', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (!accepts()) return;
+      const d = drag, to = row.dataset; drag = null;
+      if (d.kind === 'brand') {
+        const f = +d.i, t = +to.i; if (f === t) return;
+        const [x] = B.splice(f, 1); B.splice(t, 0, x); return commit();
+      }
+      if (d.kind === 'group' && to.kind === 'group') {
+        const f = +d.gi, t = +to.gi; if (f === t) return;
+        const [x] = G.splice(f, 1); G.splice(t, 0, x); return commit();
+      }
+      if (d.kind === 'type') {
+        const src = G[+d.gi], [x] = src.items.splice(+d.ti, 1);
+        const dst = G[+to.gi];
+        if (to.kind === 'group') dst.items.push(x);
+        else {
+          let t = +to.ti;
+          if (src === dst && +d.ti < t) t -= 1;  // 同組往下拖：拿掉自己後索引會少 1
+          dst.items.splice(t, 0, x);
+        }
+        return commit();
+      }
+    });
+  });
+}
 /* ---------- 最近更新 ---------- */
 function viewRecent() {
   document.title = '最近更新｜慶宜的競品規格庫';
