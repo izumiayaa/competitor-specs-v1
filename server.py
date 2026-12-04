@@ -174,10 +174,16 @@ class Handler(SimpleHTTPRequestHandler):
             push_pending.set()
             return self.send_json({"ok": True, "updated": spec["updated"]})
         if u.path == "/api/meta":
+            # 用版本號擋住舊頁面整份覆蓋（例如開著很久沒重新整理的分頁）
             meta = json.loads(self.body().decode("utf-8"))
-            write_json(os.path.join(DATA, "meta.json"), meta)
+            meta_p = os.path.join(DATA, "meta.json")
+            cur = read_json(meta_p, {})
+            if meta.get("rev", 0) != cur.get("rev", 0):
+                return self.send_json({"error": "stale", "meta": cur}, 409)
+            meta["rev"] = cur.get("rev", 0) + 1
+            write_json(meta_p, meta)
             push_pending.set()
-            return self.send_json({"ok": True})
+            return self.send_json({"ok": True, "rev": meta["rev"]})
         if u.path == "/api/batch-type":
             # 把多份規格移到同一個子類別
             req = json.loads(self.body().decode("utf-8"))
@@ -211,6 +217,7 @@ class Handler(SimpleHTTPRequestHandler):
                         g["items"].remove(old)
                     else:
                         g["items"][g["items"].index(old)] = new
+            meta["rev"] = meta.get("rev", 0) + 1
             write_json(meta_p, meta)
             n = 0
             for fn in os.listdir(SPECS):

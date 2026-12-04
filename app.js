@@ -30,10 +30,48 @@ async function getJSON(url, fallback) {
     return await r.json();
   } catch { return fallback; }
 }
-function toast(msg, ms = 2200) {
+function toast(msg, ms = 2400, kind = '') {
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  t.className = kind || (/失敗|請先|請填|先勾選|選要/.test(msg) ? 'warn' : 'ok');
   clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, ms);
 }
+
+/* 站內彈窗：取代瀏覽器原生的 confirm / prompt。回傳 Promise。
+   opts: { title, okText, cancelText, danger, input: 預設值(字串)／undefined, options: [下拉選項], placeholder } */
+function dialog(message, opts = {}) {
+  return new Promise(resolve => {
+    const m = $('#modal');
+    const hasInput = opts.input !== undefined;
+    const field = opts.options
+      ? `<select class="dlg-field">${opts.options.map(o => `<option ${o === opts.input ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : hasInput ? `<input class="dlg-field" type="text" value="${esc(opts.input)}" placeholder="${esc(opts.placeholder || '')}">` : '';
+    m.innerHTML = `<div class="dialog" role="dialog" aria-modal="true">
+      ${opts.title ? `<div class="dlg-title">${esc(opts.title)}</div>` : ''}
+      <div class="dlg-msg">${esc(message)}</div>
+      ${field}
+      <div class="dlg-actions">
+        ${opts.cancelText === null ? '' : `<button class="btn" data-r="0">${esc(opts.cancelText || '取消')}</button>`}
+        <button class="btn ${opts.danger ? 'dangerfill' : 'primary'}" data-r="1">${esc(opts.okText || '確定')}</button>
+      </div></div>`;
+    m.hidden = false;
+    const f = $('.dlg-field', m);
+    const done = ok => {
+      m.hidden = true; document.removeEventListener('keydown', key, true);
+      resolve(hasInput || opts.options ? (ok ? f.value.trim() : null) : ok);
+    };
+    const key = e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+      else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); done(true); }
+    };
+    document.addEventListener('keydown', key, true);
+    $$('[data-r]', m).forEach(b => b.onclick = () => done(b.dataset.r === '1'));
+    m.onmousedown = e => { if (e.target === m) done(false); };
+    (f || $('[data-r="1"]', m)).focus();
+    if (f && f.select) f.select();
+  });
+}
+const ask = (msg, opts) => dialog(msg, opts);                      // 是／否
+const askText = (msg, def = '', opts = {}) => dialog(msg, { ...opts, input: def }); // 輸入文字
 const today = () => new Date().toISOString().slice(0, 10);
 const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 
@@ -114,10 +152,14 @@ async function route() {
   if (parts[0] === 'new' && S.edit) return startNew();
   return viewHome();
 }
-window.addEventListener('hashchange', () => {
+window.addEventListener('hashchange', async () => {
   if (S.skipHash) { S.skipHash = false; return; }
-  if (S.dirty && !confirm('還有未上傳的修改，確定要離開嗎？')) {
-    S.skipHash = true; location.hash = S.lastHash; return;
+  if (S.dirty) {
+    const target = location.hash;
+    S.skipHash = true; location.hash = S.lastHash;   // 先留在原頁，等使用者決定
+    const ok = await ask('這份規格還有沒上傳的修改，離開的話這些修改會消失。', { title: '要離開這頁嗎？', okText: '放棄修改並離開', cancelText: '留下來', danger: true });
+    if (!ok) return;
+    S.dirty = false; location.hash = target; return;
   }
   S.dirty = false;
   S.lastHash = location.hash;
@@ -165,13 +207,13 @@ function viewHome() {
 /* ---------- 分類樹工具 ---------- */
 const groupOf = type => (S.meta.types.find(g => g.items.includes(type)) || {}).group || '';
 async function addGroup() {
-  const g = (prompt('新大類名稱') || '').trim();
+  const g = (await askText('輸入新大類的名稱', '', { title: '新增大類', okText: '新增', placeholder: '例如：節慶' })) || '';
   if (!g) return '';
   if (!S.meta.types.some(x => x.group === g)) { S.meta.types.push({ group: g, items: [] }); await saveMeta(); }
   return g;
 }
 async function addType(group) {
-  const n = (prompt(`在「${group}」底下新增子類別，名稱：`) || '').trim();
+  const n = (await askText(`會建立在「${group}」底下。`, '', { title: '新增子類別', okText: '新增', placeholder: '子類別名稱' })) || '';
   if (!n) return '';
   const other = S.meta.types.find(g => g.items.includes(n));
   if (other && other.group !== group) { toast(`「${n}」已經在「${other.group}」底下`, 3000); return n; }
@@ -247,7 +289,7 @@ function viewType(type) {
   };
   const rn = $('#renameType');
   if (rn) rn.onclick = async () => {
-    const n = (prompt(`「${type}」改名為：（若改成已存在的子類別，就等於合併）`, type) || '').trim();
+    const n = (await askText('用到這個子類別的規格會一起改。改成已經存在的子類別名稱，就等於把兩個合併。', type, { title: `「${type}」改名`, okText: '改名' })) || '';
     if (!n || n === type) return;
     const r = await fetch('api/rename-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ old: type, new: n }) });
@@ -266,9 +308,9 @@ function viewType(type) {
   };
   $('#moveTo').onchange = async e => {
     if (e.target.value !== '__new') return;
-    const g = prompt('新子類別要放在哪個大類？現有：' + S.meta.types.map(x => x.group).join('、'), group || '');
-    if (!g || !g.trim()) { e.target.value = ''; return; }
-    const n = await addType(g.trim());
+    const g = await dialog('新子類別要放在哪個大類？', { title: '新增子類別', okText: '下一步', options: S.meta.types.map(x => x.group), input: group });
+    if (!g) { e.target.value = ''; return; }
+    const n = await addType(g);
     viewType(type);
     if (n) $('#moveTo').value = n;
   };
@@ -277,7 +319,7 @@ function viewType(type) {
     if (!S.sel.size) return toast('先勾選要移動的規格');
     if (!to || to === '__new') return toast('選要移到哪個子類別');
     if (to === type) return toast('已經在這個子類別了');
-    if (!confirm(`把 ${S.sel.size} 份規格從「${type}」移到「${to}」？`)) return;
+    if (!await ask(`把 ${S.sel.size} 份規格從「${type}」移到「${to}」。`, { title: '確認移動', okText: '移動' })) return;
     const r = await fetch('api/batch-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ids: [...S.sel], type: to }) });
     if (!r.ok) return toast('移動失敗');
@@ -316,12 +358,12 @@ function viewSettings() {
     const i = +b.dataset.i, j = i + +b.dataset.mv, a = S.meta.brands;
     [a[i], a[j]] = [a[j], a[i]]; commit();
   });
-  $$('[data-delb]').forEach(b => b.onclick = () => {
+  $$('[data-delb]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.delb;
-    if (confirm(`刪除平台「${S.meta.brands[i]}」？`)) { S.meta.brands.splice(i, 1); commit(); }
+    if (await ask('這個平台目前沒有任何規格，刪除後會從矩陣和下拉選單中移除。', { title: `刪除平台「${S.meta.brands[i]}」？`, okText: '刪除', danger: true })) { S.meta.brands.splice(i, 1); commit(); }
   });
-  $('#addBrand').onclick = () => {
-    const n = (prompt('新平台名稱') || '').trim();
+  $('#addBrand').onclick = async () => {
+    const n = (await askText('會加在競品順序的最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' })) || '';
     if (n && !S.meta.brands.includes(n)) { S.meta.brands.push(n); commit(); }
   };
   let from = -1;
@@ -499,7 +541,7 @@ function bindEditor() {
   };
   $('#fBrand').onchange = async e => {
     if (e.target.value === '__add') {
-      const n = (prompt('新平台名稱') || '').trim();
+      const n = (await askText('會加在競品順序的最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' })) || '';
       if (n) { if (!S.meta.brands.includes(n)) { S.meta.brands.push(n); await saveMeta(); } d.brand = n; }
       markDirty(); return renderEditor();
     }
@@ -525,7 +567,11 @@ function bindEditor() {
     const i = +b.dataset.i, act = b.dataset.act, bl = d.blocks;
     if (act === 'up' && i > 0) { [bl[i - 1], bl[i]] = [bl[i], bl[i - 1]]; S.active = i - 1; }
     else if (act === 'down' && i < bl.length - 1) { [bl[i + 1], bl[i]] = [bl[i], bl[i + 1]]; S.active = i + 1; }
-    else if (act === 'del') { if (!confirm('刪除這個區塊？')) return; bl.splice(i, 1); S.active = -1; }
+    else if (act === 'del') {
+      ask('區塊裡的截圖和文字會一起移除（按「確認上傳」前都還能按取消復原）。', { title: '刪除這個區塊？', okText: '刪除', danger: true })
+        .then(ok => { if (ok) { bl.splice(i, 1); S.active = -1; markDirty(); renderEditor(); } });
+      return;
+    }
     else if (act === 'replace') { S.replaceIdx = S.replaceIdx === i ? -1 : i; S.active = i; return renderEditor(); }
     else if (act === 'focus') { setActive(i); toast('現在按 Ctrl+V 貼上截圖'); return; }
     else return;
@@ -543,14 +589,14 @@ function bindEditor() {
   $$('.mdedit').forEach(el => el.onclick = () => openMd(el));
   $$('.imgbox img').forEach(img => img.onclick = () => openLightbox(img.src));
   $('#save').onclick = save;
-  $('#cancel').onclick = () => {
-    if (S.dirty && !confirm('放棄這次的修改？')) return;
+  $('#cancel').onclick = async () => {
+    if (S.dirty && !await ask('這次的修改都不會存檔。', { title: '放棄修改？', okText: '放棄修改', cancelText: '繼續編輯', danger: true })) return;
     S.dirty = false; S.skipHash = true;
     location.hash = S.isNew ? '#/' : '#/spec/' + d.id; S.lastHash = location.hash; route();
   };
   const del = $('#delSpec');
   if (del) del.onclick = async () => {
-    if (!confirm(`確定刪除「${d.brand}｜${d.name}」？截圖也會一起刪除。`)) return;
+    if (!await ask('這份規格和它所有的截圖都會刪除，公開頁也會一起消失。', { title: `刪除「${d.brand}｜${d.name}」？`, okText: '刪除規格', danger: true })) return;
     const r = await fetch('api/delete?spec=' + d.id, { method: 'POST' });
     if (!r.ok) return toast('刪除失敗');
     S.dirty = false; await loadIndex(); pollPush(); location.hash = '#/';
@@ -619,7 +665,17 @@ document.addEventListener('drop', e => {
 
 async function saveMeta() {
   const r = await fetch('api/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S.meta) });
-  if (!r.ok) toast('平台／類型清單存檔失敗');
+  if (r.status === 409) {
+    // 這個頁面拿到的清單是舊的：改用伺服器上的最新版，請使用者重做一次
+    S.meta = (await r.json()).meta;
+    await dialog('平台／分類清單在別的頁面改過了，這個頁面拿到的是舊版。剛才的修改沒有存，已經換成最新的清單，請再做一次。',
+      { title: '清單已更新', okText: '知道了', cancelText: null });
+    route();
+    return false;
+  }
+  if (!r.ok) { toast('平台／類型清單存檔失敗'); return false; }
+  S.meta.rev = (await r.json()).rev;
+  return true;
 }
 async function save() {
   const d = S.draft;

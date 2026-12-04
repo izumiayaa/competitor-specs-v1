@@ -75,12 +75,6 @@
     "其他功能",
     "商城"
    ]
-  },
-  {
-   "group": "節慶",
-   "items": [
-    "2026春節"
-   ]
   }
  ],
  "tags": [
@@ -94,5 +88,6 @@
   "排行競爭",
   "換皮"
  ],
- "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/"
+ "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
+ "rev": 1
 }

@@ -8,7 +8,38 @@
  ],
  "summary": "",
  "date": "",
- "blocks": [],
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/m3fda18d3-1g66/mx8pqqvsf9v.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d3-1g66/mx8pqqwpzeb.webp",
+   "side": "銀幣是星幣的100倍",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d3-1g66/mx8pqqxu1fm.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d3-1g66/mx8pqqymzqy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda18d3-1g66/mx8pqr0fpcp.webp",
+   "side": "部分遊戲會限制只有金幣可玩",
+   "below": ""
+  }
+ ],
  "source": "舊表目錄匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 16:19"
 }
