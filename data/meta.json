@@ -66,7 +66,6 @@
    "items": [
     "二幣",
     "通行證",
-    "頭像框",
     "新機操作",
     "活動檔期一覽",
     "VIP",
@@ -94,5 +93,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 22
+ "rev": 23
 }
