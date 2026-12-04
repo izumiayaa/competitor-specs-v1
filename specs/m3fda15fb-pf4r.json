@@ -4,14 +4,44 @@
  "name": "包鑽商城",
  "type": "實體兌換商城",
  "tags": [],
- "summary": "",
+ "summary": "用webview開的",
  "date": "",
  "blocks": [
   {
    "t": "md",
    "md": "包你發　｜　豪神　｜　嚦咕　｜　王牌　｜　錢街\n包鑽商城　｜　寶石商城　｜　寶石商城　｜　其實比較像是統整起來　｜　紫鑽商城\n幣值\n貨幣獲得來源　｜　- 解任務  \n- 玩遊戲（每10,000）  \n- 綁定300包鑽　｜　- 憲哥頂刮刮  \n- 憲哥麻將指定任務  \n- 平台活動　｜　- 遊戲中會出現寶石任務　｜　解任務\n可換物品清單\n實體獎　｜　O　｜　X　｜　O\n道具卡　｜　O　｜　X"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15fb-pf4r/mx8q7apz0b3.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15fb-pf4r/mx8q7ar1fcy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15fb-pf4r/mx8q7arpxmx.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15fb-pf4r/mx8q7asorqj.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda15fb-pf4r/mx8q7atb1lc.webp",
+   "side": "",
+   "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 16:32"
 }
