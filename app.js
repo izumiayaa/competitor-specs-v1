@@ -144,6 +144,7 @@ async function route() {
     (a.dataset.nav === 'home' && parts.length === 0) || a.dataset.nav === parts[0]));
   window.scrollTo(0, 0);
   document.body.classList.remove('editing');
+  document.body.classList.toggle('page-home', parts.length === 0);  // 矩陣頁：整頁不捲，只捲表格
   if (parts[0] === 'spec' && parts[1]) return viewSpec(parts[1]);
   if (parts[0] === 'type' && parts[1]) return viewType(parts.slice(1).join('/'));
   if (parts[0] === 'recent') return viewRecent();
