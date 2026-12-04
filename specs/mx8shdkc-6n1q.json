@@ -1,0 +1,30 @@
+{
+ "id": "mx8shdkc-6n1q",
+ "brand": "王牌",
+ "name": "新機任務",
+ "type": "任務系統",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8shdkc-6n1q/mx8si38a130.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8shdkc-6n1q/mx8si38mv2j.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8shdkc-6n1q/mx8si395jnv.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:37"
+}
