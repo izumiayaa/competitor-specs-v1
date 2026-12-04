@@ -1,0 +1,30 @@
+{
+ "id": "mx8thcse-7b6m",
+ "brand": "豪神",
+ "name": "幸運時刻",
+ "type": "押注抽獎",
+ "tags": [],
+ "summary": "指定時間押注觸發抽獎",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8thcse-7b6m/mx8thzsjogp.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8thcse-7b6m/mx8thzsvrxy.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8thcse-7b6m/mx8thzt651a.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 18:05"
+}
