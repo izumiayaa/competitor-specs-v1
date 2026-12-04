@@ -10,34 +10,34 @@
   {
    "t": "pair",
    "img": "images/m3fda174f-5x2m/a12774c40bge.webp",
-   "side": "",
+   "side": "烤爐上方顯示食材與持有數量，下方提供不同烤法，右側另列活動進度。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda174f-5x2m/a127bbb3dhfe.webp",
-   "side": "",
+   "side": "說明可切換基本規則與活動辦法；基本規則列出活動資格與計算範圍。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda174f-5x2m/a127f12daypj.webp",
-   "side": "",
+   "side": "說明以金額區間對照可得食材或道具的數量。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda174f-5x2m/a12824e0claa.webp",
-   "side": "",
+   "side": "續頁補充領獎條件與參加活動的注意事項。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda174f-5x2m/a1285703afka.webp",
-   "side": "",
+   "side": "末頁補充獎項領取期限與活動結束後的處理方式。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

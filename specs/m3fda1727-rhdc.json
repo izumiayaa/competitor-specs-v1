@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1727-rhdc/a11d05a3bzrg.webp",
-   "side": "",
+   "side": "禮物盒排成多列，畫面另列持有道具數量、開啟紀錄及操作按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1727-rhdc/a11d28121yrh.webp",
-   "side": "",
+   "side": "可用箭頭翻閱玩法說明，或按「返回」回到活動主頁。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

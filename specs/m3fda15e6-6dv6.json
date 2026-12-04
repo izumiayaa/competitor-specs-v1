@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda15e6-6dv6/a119d905dxed.webp",
-   "side": "",
+   "side": "每日登入可查看當日獎品，累積登入天數另計入上方寶箱進度。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15e6-6dv6/a119efb6feyl.webp",
-   "side": "",
+   "side": "活動期間登入可累積天數，圖示檔期共 28 天；缺席另有補簽安排。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15e6-6dv6/a119f6724lng.webp",
-   "side": "",
+   "side": "進度條以 4、8 等累積天數標記獎勵節點，右側寶箱標示 20 天。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

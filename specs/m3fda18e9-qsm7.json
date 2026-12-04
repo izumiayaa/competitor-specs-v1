@@ -10,46 +10,46 @@
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a1312a35fsmn.webp",
-   "side": "",
+   "side": "通行證依等級排列免費與豪華兩排獎品，提供一鍵領取及付費解鎖豪華獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a1315a366gub.webp",
-   "side": "",
+   "side": "玩法圖示依序展示取得通行證、累積獎勵及開啟寶箱的流程。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a131886bclbi.webp",
-   "side": "",
+   "side": "規則分列任務挑戰與通行證等級獎勵，說明任務進度及獎勵如何累積。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a131a97ccalo.webp",
-   "side": "",
+   "side": "依普卡至黑卡分列藍、紅寶石可增加的數值範圍。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a131b9c5fyos.webp",
-   "side": "",
+   "side": "任務卡分列條件、進度、寶石獎勵與「前往」或「領取」按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a131e5b54dar.webp",
-   "side": "",
+   "side": "藍寶石增加免費寶箱獎勵，紅寶石增加隨機獎勵；每蒐集 10 顆可領一次，活動結束後未收集的寶石失效。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18e9-qsm7/a131f1918doq.webp",
-   "side": "",
+   "side": "銀幣任務分為每日與每週，卡片各自顯示完成條件及可得數量。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

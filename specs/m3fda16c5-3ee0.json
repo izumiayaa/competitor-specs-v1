@@ -12,34 +12,34 @@
   {
    "t": "pair",
    "img": "images/m3fda16c5-3ee0/a12b6926apqe.webp",
-   "side": "",
+   "side": "扭蛋機可切換獎池，畫面分別顯示玩家持有數量、單次與多次抽取按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c5-3ee0/a12b89932pif.webp",
-   "side": "",
+   "side": "清單逐項列出活動項目的圖示、名稱與說明。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c5-3ee0/a12ba313enxg.webp",
-   "side": "",
+   "side": "說明頁分列活動對象、玩法及不同卡別的參加資格。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c5-3ee0/a12bacc20nkr.webp",
-   "side": "",
+   "side": "切換機台後，畫面更新獎品預覽、持有數量與十連抽按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c5-3ee0/a12bcd299vfs.webp",
-   "side": "",
+   "side": "另一款機台以展示櫃列出獎項，右側依序列出階段獎勵。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

@@ -10,40 +10,40 @@
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12ec0758owt.webp",
-   "side": "",
+   "side": "抽獎池展示當期主獎與其他獎品，並列出投入或抽獎相關資訊。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12ede6e9zis.webp",
-   "side": "",
+   "side": "可切換查看其他獎池，主獎、次獎圖示與參加資訊會一併更新。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12ef9795sfg.webp",
-   "side": "",
+   "side": "活動說明列出參加資格、不同獎池以及抽獎相關限制。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12f05a94ckn.webp",
-   "side": "",
+   "side": "抽獎說明分項列出投入方式、抽獎券與得獎計算規則。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12f10580dxd.webp",
-   "side": "",
+   "side": "每日每券號累積 10 張抽獎券可額外取得超級獎券；同一張超級獎券僅能中獎一次。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/o4004d806-5f6b/a12f18890mdd.webp",
-   "side": "",
+   "side": "加碼獎勵頁按獎池列出達成條件及相應獎項。",
    "below": ""
   }
  ],
- "updated": "2026-12-04 00:00",
+ "updated": "2026-12-04 17:09",
  "source": "舊表匯入"
 }

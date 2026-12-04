@@ -10,28 +10,28 @@
   {
    "t": "pair",
    "img": "images/m3fda171e-jore/a11db8a69czq.webp",
-   "side": "",
+   "side": "活動說明列出各種龍舟或道具圖示及對應條件，可從下方返回活動。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171e-jore/a11ddb489qfu.webp",
-   "side": "",
+   "side": "賽程畫面顯示龍舟位置，上方另列進度和可取得的獎項。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171e-jore/a11e050e9oso.webp",
-   "side": "",
+   "side": "活動說明依序列出參與、比賽進度及獎勵相關規則。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171e-jore/a11e0f397elj.webp",
-   "side": "",
+   "side": "續頁補充活動條件，並以「注意事項」列出參加限制。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

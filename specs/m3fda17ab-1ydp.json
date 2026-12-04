@@ -13,22 +13,22 @@
   {
    "t": "pair",
    "img": "images/m3fda17ab-1ydp/a1392caf2bnw.webp",
-   "side": "",
+   "side": "玩家從中央開始操作，外圈方格顯示獎項，右側進度條標示距離下一階段所需數量。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17ab-1ydp/a1394cefdqsa.webp",
-   "side": "",
+   "side": "活動資訊分列開放時間、加碼活動與參加方式。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17ab-1ydp/a1395882bigv.webp",
-   "side": "",
+   "side": "中央鎖頭表示目前無法開始，右側同步顯示目前進度與目標。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

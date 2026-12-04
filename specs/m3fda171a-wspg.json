@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda171a-wspg/a11d3cf5bdzs.webp",
-   "side": "",
+   "side": "地圖上標出玩家位置和沿途獎品，底部提供行動操作區。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171a-wspg/a11d6107aipv.webp",
-   "side": "",
+   "side": "說明頁分列活動時間、玩法及各階段所需條件。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171a-wspg/a11d6aa8cvor.webp",
-   "side": "",
+   "side": "活動內另提供彩色轉盤，每一扇區標示可能結果。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

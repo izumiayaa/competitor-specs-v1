@@ -12,16 +12,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1773-lmwy/a1369a472byb.webp",
-   "side": "",
+   "side": "累積儲值金額對應橫向門檻，下方按資格分列可取得的獎券，已領獎項以勾號標示。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1773-lmwy/a136cb8f0sfg.webp",
-   "side": "",
+   "side": "獎池依 VIP 等級開放，提升 VIP 可解鎖更高級獎池；規則另列領取限制及累積進度的重置時間。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

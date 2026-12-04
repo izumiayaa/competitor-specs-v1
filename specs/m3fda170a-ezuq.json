@@ -10,34 +10,34 @@
   {
    "t": "pair",
    "img": "images/m3fda170a-ezuq/a12d3c444wcz.webp",
-   "side": "",
+   "side": "玩家消耗愛心進行強化。右側依等級顯示成功率，並標出目前等級。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda170a-ezuq/a12d5313csdx.webp",
-   "side": "",
+   "side": "玩家消耗愛心強化櫻花，最高 Lv6 的成功率為 100%；愛心不足時無法繼續強化。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda170a-ezuq/a12d5fc3army.webp",
-   "side": "",
+   "side": "兌換大獎時依目前強化等級判定成功率；成功後頁面會更新獎勵與下一階段的狀態。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda170a-ezuq/a12d6e0a7xmj.webp",
-   "side": "",
+   "side": "目前為 Lv0 時成功率顯示 5%，進行一次強化需消耗 5 顆愛心。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda170a-ezuq/a12d8510ceei.webp",
-   "side": "",
+   "side": "活動說明另列愛心的來源、持有上限及活動結束後的處理方式。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

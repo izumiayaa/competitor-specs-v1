@@ -10,34 +10,34 @@
   {
    "t": "pair",
    "img": "images/m3fda15c3-nhp9/a117fe56csov.webp",
-   "side": "",
+   "side": "主畫面上方展示可能獎品，下方顯示本次可敲的蛋與操作區。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15c3-nhp9/a1182258aaxr.webp",
-   "side": "",
+   "side": "獎品格下方改顯示金蛋，可對照前一張畫面的蛋種。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15c3-nhp9/a11843296gza.webp",
-   "side": "",
+   "side": "本頁展示紅金色蛋及周圍道具，上方獎品格隨畫面變更。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15c3-nhp9/a11860648xfb.webp",
-   "side": "",
+   "side": "敲蛋規則以條列方式列出參加條件與不同蛋種的取得方式。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15c3-nhp9/a1186ff5euuk.webp",
-   "side": "",
+   "side": "續頁補充獎勵與參加限制，可與前頁規則一併查閱。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

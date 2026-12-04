@@ -10,52 +10,52 @@
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128884fbykj.webp",
-   "side": "",
+   "side": "活動主頁以角色卡呈現可選項目，下方提供活動相關功能入口。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128a487btth.webp",
-   "side": "",
+   "side": "獎品一覽採九宮格呈現，每項獎品各有圖示和對應操作鍵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128c0ff1dfn.webp",
-   "side": "",
+   "side": "玩法頁依序列出活動參加、獎勵與計算相關說明。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128d0bacral.webp",
-   "side": "",
+   "side": "規則按方案分列金額區間、倍率與機率，供玩家比較。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128dcb8ajky.webp",
-   "side": "",
+   "side": "續頁列出另一組金額區間、倍率、機率及活動注意事項。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a128eb154ygn.webp",
-   "side": "",
+   "side": "排行榜按名次列出玩家資料，右側顯示各排名對應獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a1290e48dorw.webp",
-   "side": "",
+   "side": "紀錄視窗以表格列出欄位；尚無資料時中央顯示空白狀態。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1751-mr01/a12924ed7azy.webp",
-   "side": "",
+   "side": "歷史紀錄依時間逐筆列出結果，玩家可從頁籤切換查閱。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

@@ -13,28 +13,28 @@
   {
    "t": "pair",
    "img": "images/m3fda16a1-dm17/a12419f52rcy.webp",
-   "side": "",
+   "side": "外贈頁顯示玩家資料與贈送紀錄，列表依筆顯示對象、數量與時間。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16a1-dm17/a12439fb0hoo.webp",
-   "side": "",
+   "side": "外贈規則列出取得條件、兌換方式、每日結算時間及排除項目。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16a1-dm17/a12441341aed.webp",
-   "side": "",
+   "side": "外贈紀錄以表格呈現；沒有符合條件的紀錄時顯示「暫無紀錄」。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16a1-dm17/a12461376ntf.webp",
-   "side": "",
+   "side": "在指定魚機擊殺指定魚種可獲外贈幣，數量受魚種及魅力等級影響；每 100 枚可兌換 1 顆寶石。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

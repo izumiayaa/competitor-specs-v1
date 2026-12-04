@@ -13,16 +13,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1684-fmye/a12283856cis.webp",
-   "side": "",
+   "side": "以 10、20、30、40、50 等進度節點排列對應獎品，另設排行大獎入口。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1684-fmye/a122ad751med.webp",
-   "side": "",
+   "side": "活動資訊頁集中列出積分的取得條件、適用遊戲及結算說明。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

@@ -13,22 +13,22 @@
   {
    "t": "pair",
    "img": "images/m3fda17bc-vx8q/a137a3653rwe.webp",
-   "side": "",
+   "side": "轉盤以百分比區分各扇區，下方列出本次商品的金幣數量與台幣價格。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17bc-vx8q/a137c5195rkf.webp",
-   "side": "",
+   "side": "規則說明外圈格位與 JACKPOT 的處理方式，並列出適用限制。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17bc-vx8q/a137d5485hzz.webp",
-   "side": "",
+   "side": "轉盤結果頁突出本次取得的百分比，本圖為 180%，並提供「立即前往」按鈕。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

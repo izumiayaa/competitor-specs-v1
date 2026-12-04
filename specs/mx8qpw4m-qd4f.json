@@ -10,33 +10,33 @@
   {
    "t": "pair",
    "img": "images/mx8qpw4m-qd4f/mx8qqjq5g3p.webp",
-   "side": "",
+   "side": "商城可從側欄切換商品種類，商品卡列出金幣數量及台幣價格。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/mx8qpw4m-qd4f/mx8qqjrwkhm.webp",
-   "side": "",
+   "side": "保險箱顯示持有金幣與保管金額，可存入或取出，右側列出使用說明。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/mx8qpw4m-qd4f/mx8qqjspzeh.webp",
-   "side": "",
+   "side": "禮包頁每列組合多項道具與金幣，右側顯示整包價格。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/mx8qpw4m-qd4f/mx8qqjtg93n.webp",
-   "side": "",
+   "side": "切換商品類別後，列表更新組合內容、數量與台幣價格。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/mx8qpw4m-qd4f/mx8qqju9ttj.webp",
-   "side": "",
+   "side": "禮包區另有特別限時禮包頁，以格狀方式展示該方案內含獎勵。",
    "below": ""
   }
  ],
- "updated": "2026-12-04 16:47"
+ "updated": "2026-12-04 17:09"
 }

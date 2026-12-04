@@ -13,22 +13,22 @@
   {
    "t": "pair",
    "img": "images/m3fda17be-ya90/a138ce234rhh.webp",
-   "side": "",
+   "side": "抽獎分三個價位，每種方案各列入場點數與代表獎品，玩家可依持有點數選擇。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17be-ya90/a138edc13lab.webp",
-   "side": "",
+   "side": "高級抽獎頁以格狀獎池顯示可能獎品，中央顯示持有點數，下方可啟動抽獎。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17be-ya90/a1390cea7yua.webp",
-   "side": "",
+   "side": "普通抽獎頁同樣列出獎品、剩餘點數與啟動鍵，獎池內容依方案而異。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

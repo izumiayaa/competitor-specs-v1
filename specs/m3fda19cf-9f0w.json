@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda19cf-9f0w/a141ffc1enqs.webp",
-   "side": "",
+   "side": "登入活動以轉盤展示獎項，玩家可點中央「抽獎」啟動。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda19cf-9f0w/a1422cfeechl.webp",
-   "side": "",
+   "side": "活動入口為新機主題轉盤，中央「抽獎」鍵周圍排列倍數、金幣及其他獎項。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

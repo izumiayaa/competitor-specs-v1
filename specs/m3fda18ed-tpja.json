@@ -10,28 +10,28 @@
   {
    "t": "pair",
    "img": "images/m3fda18ed-tpja/a13dbf4fchde.webp",
-   "side": "",
+   "side": "總覽以活動圖示排列當期內容，每個圖示附有活動名稱。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18ed-tpja/a13dedb14lbz.webp",
-   "side": "",
+   "side": "點選子活動後可開啟獨立說明，查看道具與獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18ed-tpja/a13e14521zal.webp",
-   "side": "",
+   "side": "另一檔活動總覽以圖示並列各子活動，供玩家選取。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18ed-tpja/a13e45b2exqj.webp",
-   "side": "",
+   "side": "不同主題沿用活動總覽，每張入口卡以主視覺和名稱區別。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

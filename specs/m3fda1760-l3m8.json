@@ -10,34 +10,34 @@
   {
    "t": "pair",
    "img": "images/m3fda1760-l3m8/a134f548fbfd.webp",
-   "side": "",
+   "side": "許願池分成多種池別，中央顯示當前寶箱與抽獎操作，左側列出祈福時段。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1760-l3m8/a1351b1abvqi.webp",
-   "side": "",
+   "side": "榜單按名次列出玩家、累積數量及對應稱號，底部另列個人成績。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1760-l3m8/a1353d1ddfiv.webp",
-   "side": "",
+   "side": "切換榜單後會更新玩家名次、積分和稱號，個人列固定在下方。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1760-l3m8/a1355fd3audh.webp",
-   "side": "",
+   "side": "許願任務每日 8 至 24 時開放；一般獎池與重磅獎池各有倒數時間，媽祖專場另有指定時段。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1760-l3m8/a135758e0zil.webp",
-   "side": "",
+   "side": "許願排行榜依累積積分排序，前十名可獲排行榜獎勵；頁面另列適用遊戲範圍。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

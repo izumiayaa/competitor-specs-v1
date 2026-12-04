@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda1582-9mzf/a114d51f2aop.webp",
-   "side": "",
+   "side": "推薦頁分成「邀請新手禮包」和「身為新手禮包」。邀請人可複製邀請資訊，新手可填入邀請碼。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1582-9mzf/a114f6e92qkh.webp",
-   "side": "",
+   "side": "邀請碼可分享給新手；說明列出新手註冊、綁定手機與達成押注條件後，雙方可得的獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1582-9mzf/a1150d0a2rop.webp",
-   "side": "",
+   "side": "「我的邀請」分列兩種可領數量與領取鍵，底下列出邀請明細。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

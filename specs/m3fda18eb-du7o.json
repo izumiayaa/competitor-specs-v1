@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda18eb-du7o/a140bfa75duz.webp",
-   "side": "",
+   "side": "活動日曆以不同色塊列出當月活動，玩家可由下方按鈕前往活動。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18eb-du7o/a140ef16awiq.webp",
-   "side": "",
+   "side": "展開活動日曆後，左側提供活動分類，右側顯示檔期與立即前往入口。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

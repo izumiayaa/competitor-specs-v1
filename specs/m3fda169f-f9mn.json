@@ -13,22 +13,22 @@
   {
    "t": "pair",
    "img": "images/m3fda169f-f9mn/a123c8e3fgrr.webp",
-   "side": "",
+   "side": "活動入口以「押越多、賺越多」提示返利方式，並列出活動起訖時間。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda169f-f9mn/a123ec3acbef.webp",
-   "side": "",
+   "side": "累積押分與返利比例並列；可見級距依序為 0.10%、0.12%、0.15%、0.17%。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda169f-f9mn/a1240c230nza.webp",
-   "side": "",
+   "side": "規則分項列出押分計算範圍、排除的遊戲及贈點計算方式。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

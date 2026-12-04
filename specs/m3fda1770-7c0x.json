@@ -12,46 +12,46 @@
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a135da5deysx.webp",
-   "side": "",
+   "side": "金字塔以方格排列，頂部展示大獎；底部可選擇隨機翻一格，並可切換上一層或下一層。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a135fdb9ajpz.webp",
-   "side": "",
+   "side": "規則分別說明免費、金幣與金字塔三種選擇，並列出抽獎使用的道具。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a1360b1fezhu.webp",
-   "side": "",
+   "side": "續頁列出各選項的獎池內容，並補充獎項以實際顯示為準。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a13618db7nsl.webp",
-   "side": "",
+   "side": "財富金庫以多個保險箱呈現進度，下方標出各階段可取得的獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a1363af8arap.webp",
-   "side": "",
+   "side": "規則頁可切換基本規則及活動說明，查閱金庫的累積條件。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a1365b580hsh.webp",
-   "side": "",
+   "side": "累儲清單列出 NT60、NT120、NT180 等門檻與獎勵，每列另有「去儲值」入口。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1770-7c0x/a1367b4a1soo.webp",
-   "side": "",
+   "side": "往下可查看較高金額門檻、對應獎品及前往儲值按鈕。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

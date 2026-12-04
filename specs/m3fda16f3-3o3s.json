@@ -13,16 +13,16 @@
   {
    "t": "pair",
    "img": "images/m3fda16f3-3o3s/a12f25527ltq.webp",
-   "side": "",
+   "side": "活動顯示剩餘時間、目標大獎和砸蛋獎品，玩家可從同頁切換其他活動內容。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16f3-3o3s/a12f68e47lyo.webp",
-   "side": "",
+   "side": "說明頁從賓果主畫面開啟，以條列方式列出活動玩法與獎勵條件。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

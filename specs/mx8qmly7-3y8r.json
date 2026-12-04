@@ -10,15 +10,15 @@
   {
    "t": "pair",
    "img": "images/mx8qmly7-3y8r/mx8qn9k0gfk.webp",
-   "side": "",
+   "side": "任務分每日與每週頁籤，玩家可從列表領取已完成任務，或按「去完成」前往未完成項目。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/mx8qmly7-3y8r/mx8qn9lhfoa.webp",
-   "side": "",
+   "side": "切換每週頁籤後，列表更新累積目標、獎品與「去完成」按鈕。",
    "below": ""
   }
  ],
- "updated": "2026-12-04 16:45"
+ "updated": "2026-12-04 17:09"
 }

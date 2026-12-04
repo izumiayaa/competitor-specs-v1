@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda1715-wnm7/a11e18b02hmg.webp",
-   "side": "",
+   "side": "規則表分列各張地圖移動一格所需數量，另以表格說明不同 VIP 等級的加成。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1715-wnm7/a11e343d9yfc.webp",
-   "side": "",
+   "side": "活動宣傳頁列出檔期，並提示玩家持有地圖後前往尋寶。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1715-wnm7/a11e64cbcbge.webp",
-   "side": "",
+   "side": "獎項對照表以 VIP 卡別為列、抽獎順位為欄，標出各組合可獲得的獎項。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

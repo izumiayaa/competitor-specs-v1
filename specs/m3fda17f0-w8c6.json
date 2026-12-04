@@ -10,52 +10,52 @@
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13cd8f11xgo.webp",
-   "side": "",
+   "side": "一番賞頁面展示主打獎品及剩餘數量，下方提供抽 1 次、5 次或 10 次的操作。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13cf5a59ewm.webp",
-   "side": "",
+   "side": "儲值回饋依金額門檻排列，列出對應回饋與前往按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d06961qcv.webp",
-   "side": "",
+   "side": "排行榜按名次展示獎項，玩家可逐格查看排名獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d1caffayi.webp",
-   "side": "",
+   "side": "紀錄可切換個人紀錄及大獎紀錄，無紀錄時以空白狀態顯示。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d2b906tbi.webp",
-   "side": "",
+   "side": "大獎紀錄按時間列出得獎玩家與獎品。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d38f88pvh.webp",
-   "side": "",
+   "side": "說明頁分列活動期間、活動介紹與玩家賺取籌碼方式。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d43624ilh.webp",
-   "side": "",
+   "side": "續頁分別列出排名獎勵、補給說明與活動規則。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17f0-w8c6/a13d4db7aexw.webp",
-   "side": "",
+   "side": "活動注意事項以獨立頁面列出參加與領獎限制。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

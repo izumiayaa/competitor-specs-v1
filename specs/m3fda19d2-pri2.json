@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda19d2-pri2/a13b20fe6beg.webp",
-   "side": "",
+   "side": "月卡商品顯示有效天數、累積獎勵與售價，玩家從商品下方按鈕購買。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda19d2-pri2/a13b26f3fglw.webp",
-   "side": "",
+   "side": "月卡詳情另列各日獎勵與領取狀態，方便逐日查閱。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

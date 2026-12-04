@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda18f9-b881/a14134faflmr.webp",
-   "side": "",
+   "side": "機台資訊視窗分列歷史統計及遊戲紀錄，可用左右箭頭切換查看對象。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18f9-b881/a14161870ilv.webp",
-   "side": "",
+   "side": "左欄列出玩家，右側以機台格顯示台號與狀態，下方提供進入按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda18f9-b881/a1418923efpp.webp",
-   "side": "",
+   "side": "切換選項後可在同一畫面檢查機台狀態並選擇進入。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

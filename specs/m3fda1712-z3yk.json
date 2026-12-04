@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1712-z3yk/a11b50554sms.webp",
-   "side": "",
+   "side": "每列顯示一組待蒐集的字、完成獎勵與兌換鍵，玩家可逐列確認缺少的字。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1712-z3yk/a11b80876gyy.webp",
-   "side": "",
+   "side": "端午版本同樣按列展示集字組合、缺字狀態、獎品與兌換鍵。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

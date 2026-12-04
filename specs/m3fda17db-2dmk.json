@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda17db-2dmk/a13a9359fqix.webp",
-   "side": "",
+   "side": "直通包集中展示金幣與道具獎勵，下方提供購買入口。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda17db-2dmk/a13ab614dgkq.webp",
-   "side": "",
+   "side": "直升頁將兩個價位上下排列，各自顯示可得金幣、加贈品及購買鍵。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

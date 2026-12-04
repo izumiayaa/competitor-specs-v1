@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda1595-5alw/a117009f3rlw.webp",
-   "side": "",
+   "side": "回歸獎勵依序排列成格，每格顯示對應獎品，下方另有任務清單與操作按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1595-5alw/a1172d746opg.webp",
-   "side": "",
+   "side": "上方顯示本次可抽獎品，下方依序列出回歸任務、獎品與按鈕。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1595-5alw/a1175d340myt.webp",
-   "side": "",
+   "side": "點選任務後跳出確認視窗，玩家須先回應彈窗才可繼續。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

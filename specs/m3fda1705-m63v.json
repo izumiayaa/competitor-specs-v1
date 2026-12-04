@@ -13,16 +13,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1705-m63v/a12fa2911lfi.webp",
-   "side": "",
+   "side": "獎區以不同門牌區分，門下方的圓點顯示個別進度；底部另列積分進度。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1705-m63v/a12fd0e41ayt.webp",
-   "side": "",
+   "side": "說明頁依序列出參加資格、積分、抽獎與各卡別對應條件。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

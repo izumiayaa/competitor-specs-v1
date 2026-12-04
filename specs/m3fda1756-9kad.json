@@ -12,16 +12,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1756-9kad/a133bcf61uht.webp",
-   "side": "",
+   "side": "排行榜依名次列出玩家與積分，左側顯示個人資訊，可切換上方頁籤查看不同榜單。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1756-9kad/a133df24dkta.webp",
-   "side": "",
+   "side": "排行榜規則另開視窗，分項說明積分計算與獎勵條件。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

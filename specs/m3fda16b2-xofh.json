@@ -10,46 +10,46 @@
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a12979effqjd.webp",
-   "side": "",
+   "side": "玩家可切換每日與每週任務，逐項查看進度、獎品並按「去完成」；上方另顯示累積獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a129a9b42flu.webp",
-   "side": "",
+   "side": "每日任務於每日 0 點重置，每週任務於週一 0 點重置；完成每日任務還可累積每週積分。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a129bfd10vmx.webp",
-   "side": "",
+   "side": "每週頁籤逐項列出條件、完成進度及獎品，未完成項目可按「去完成」。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a129ea059czw.webp",
-   "side": "",
+   "side": "七日挑戰可按日期選擇任務，下方按累積積分展示各階段獎勵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a129fead1rpi.webp",
-   "side": "",
+   "side": "活動按天開放新任務，達成後取得積分，積分累積至門檻即可領獎。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a12a0ad03oqw.webp",
-   "side": "",
+   "side": "切換日期後，列表更新該日的任務、獎品及鎖定狀態。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16b2-xofh/a12a2294cply.webp",
-   "side": "",
+   "side": "遊戲內可展開挑戰任務彈窗，確認累計投注次數目標。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

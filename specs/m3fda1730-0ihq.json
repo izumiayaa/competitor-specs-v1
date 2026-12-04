@@ -10,16 +10,16 @@
   {
    "t": "pair",
    "img": "images/m3fda1730-0ihq/a11be087bvms.webp",
-   "side": "",
+   "side": "棋子沿地圖路線移動，路線散布獎品，右下轉盤顯示可轉出的結果。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1730-0ihq/a11c1956aegy.webp",
-   "side": "",
+   "side": "活動說明從主頁開啟，列出參加方式、道具與獎勵處理。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

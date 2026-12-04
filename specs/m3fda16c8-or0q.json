@@ -12,22 +12,22 @@
   {
    "t": "pair",
    "img": "images/m3fda16c8-or0q/a12bf2876ota.webp",
-   "side": "",
+   "side": "玩家可切換扭蛋機等級，中央顯示獎池金額與抽取鍵，右側列出最近得獎紀錄。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c8-or0q/a12c119dentu.webp",
-   "side": "",
+   "side": "規則頁依序說明獎池、抽取方式與適用限制。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda16c8-or0q/a12c2cf8cxqt.webp",
-   "side": "",
+   "side": "切換至菁英級後，機台配色、獎池金額及右側得獎紀錄隨之更新。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

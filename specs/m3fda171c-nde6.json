@@ -10,22 +10,22 @@
   {
    "t": "pair",
    "img": "images/m3fda171c-nde6/a11fcad74jhi.webp",
-   "side": "",
+   "side": "活動以多列格位展示探索進度，格內顯示不同圖示，下方設有主要操作鍵。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171c-nde6/a11fedc25suq.webp",
-   "side": "",
+   "side": "說明頁列出活動檔期、參加方式及獎勵發放條件。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda171c-nde6/a11ff8a51trz.webp",
-   "side": "",
+   "side": "進度獎勵頁逐列顯示累積門檻、獎品圖示與領取鍵。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }

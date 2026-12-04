@@ -10,40 +10,40 @@
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11e74b0bzbr.webp",
-   "side": "",
+   "side": "主畫面並列四個角色，各自標出名稱與目前數量或倍率。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11ed7b09ppb.webp",
-   "side": "",
+   "side": "進度達到不同節點可取得相應獎品，右側另列排行大獎與查看入口。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11f1f3f1otb.webp",
-   "side": "",
+   "side": "活動說明列出開放期間、進度累積方式與參加限制。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11f44a29bzj.webp",
-   "side": "",
+   "side": "幸運轉輪各扇區展示獎品，玩家按中央 SPIN 啟動。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11f76293rpu.webp",
-   "side": "",
+   "side": "歡樂轉轉轉以三個輪軸呈現結果，由下方 SPIN 按鈕啟動。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda1717-vwl7/a11fa9437kdf.webp",
-   "side": "",
+   "side": "獎勵一覽用三個圖示組合對照可得的獎項或金幣數量。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 17:09"
 }
