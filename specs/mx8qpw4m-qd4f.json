@@ -1,0 +1,42 @@
+{
+ "id": "mx8qpw4m-qd4f",
+ "brand": "嚦咕",
+ "name": "金幣館商城",
+ "type": "商城",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8qpw4m-qd4f/mx8qqjq5g3p.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qpw4m-qd4f/mx8qqjrwkhm.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qpw4m-qd4f/mx8qqjspzeh.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qpw4m-qd4f/mx8qqjtg93n.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qpw4m-qd4f/mx8qqju9ttj.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:47"
+}
