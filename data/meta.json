@@ -12,7 +12,8 @@
   "大福",
   "聚寶ONLINE",
   "野蠻世界",
-  "天狐宴"
+  "天狐宴",
+  "明星三缺一"
  ],
  "types": [
   {
@@ -93,5 +94,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 23
+ "rev": 24
 }
