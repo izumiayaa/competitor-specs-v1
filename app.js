@@ -382,7 +382,8 @@ async function viewSpec(id) {
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${s.type ? `<a href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : '未分類'}</div>
     <div class="spec-head">
       <div class="row1">
-        <div class="title"><div class="brandline">${esc(s.brand)}</div><h1>${esc(s.name)}</h1></div>
+        <div class="title"><div class="brandline">${esc(s.brand)}</div>
+          <h1>${groupOf(s.type) ? `<span class="grouptag">${esc(groupOf(s.type))}</span>` : ''}${s.type ? `<a class="grouptag sub" href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : ''}<span>${esc(s.name)}</span></h1></div>
         <div class="actions">
           <button class="btn" id="copyLink">複製連結</button>
           ${S.edit ? `<a class="btn primary" href="#/edit/${s.id}">編輯</a>` : ''}
