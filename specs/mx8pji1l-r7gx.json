@@ -1,0 +1,24 @@
+{
+ "id": "mx8pji1l-r7gx",
+ "brand": "星城",
+ "name": "神錘賜福",
+ "type": "免費贈幣",
+ "tags": [],
+ "summary": "登入時彈出，根據VIP隨機給獎",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8pji1l-r7gx/mx8plbf5qj7.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8pji1l-r7gx/mx8plbha69w.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:15"
+}

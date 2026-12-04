@@ -95,7 +95,6 @@ function cardHTML(s) {
       <div class="brand">${esc(s.brand)}${s.type ? ' · ' + esc(s.type) : ''}</div>
       <div class="name">${esc(s.name)}</div>
       ${s.summary ? `<div class="sum">${esc(s.summary)}</div>` : ''}
-      ${(s.tags || []).length ? `<div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     </div></a>`;
 }
 
@@ -395,7 +394,6 @@ async function viewSpec(id) {
         ${s.updated ? `<span>最後更新 ${esc(s.updated)}</span>` : ''}
         <span>${(s.blocks || []).filter(b => b.img).length} 張截圖</span>
       </div>
-      ${(s.tags || []).length ? `<div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
       ${s.summary ? `<div class="summary">${esc(s.summary)}</div>` : ''}
     </div>
     <div class="blocks">${(s.blocks || []).map(blockView).join('') || '<div class="notice">這份規格還沒有內容</div>'}</div>
@@ -450,7 +448,6 @@ function renderEditor() {
   const d = S.draft;
   document.body.classList.add('editing');
   document.title = (S.isNew ? '新增規格' : '編輯：' + d.name) + '｜慶宜的競品規格庫';
-  const tags = [...new Set([...allTags(), ...d.tags])];
   app.innerHTML = `<div class="spec">
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${S.isNew ? '新增規格' : '編輯規格'}</div>
     <div class="spec-head">
@@ -468,9 +465,6 @@ function renderEditor() {
           ${(S.meta.types.find(g => g.group === S.editGroup) || { items: [] }).items.map(t => `<option ${t === d.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}
           ${S.editGroup ? '<option value="__add">＋ 新增子類別…</option>' : ''}</select></div>
         <label>規格名稱</label><input type="text" id="fName" value="${esc(d.name)}" placeholder="例如：幸運扭蛋" list="nameList">
-        <label>機制標籤</label>
-        <div class="filters" style="margin:0">${tags.map(t => `<button class="chip ${d.tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}
-          <button class="chip add" id="addTag">＋ 新標籤</button></div>
         <label>簡介</label><textarea id="fSummary" rows="2" placeholder="一兩句話：玩法、門檻、獎勵（會顯示在卡片和相似功能索引）">${esc(d.summary)}</textarea>
         <label>截圖日期</label><input type="date" id="fDate" value="${esc(d.date)}" style="width:180px">
       </div>
@@ -524,17 +518,6 @@ function bindEditor() {
       markDirty(); return renderEditor();
     }
     d.type = e.target.value; markDirty();
-  };
-  $$('.spec-head .chip[data-tag]').forEach(c => c.onclick = () => {
-    const t = c.dataset.tag; d.tags = d.tags.includes(t) ? d.tags.filter(x => x !== t) : [...d.tags, t];
-    c.classList.toggle('on'); markDirty();
-  });
-  $('#addTag').onclick = async () => {
-    const n = (prompt('新標籤（例如：二幣、短暫提高押注段）') || '').trim();
-    if (!n) return;
-    if (!S.meta.tags.includes(n)) { S.meta.tags.push(n); await saveMeta(); }
-    if (!d.tags.includes(n)) d.tags.push(n);
-    markDirty(); renderEditor();
   };
   $$('.block[data-i]').forEach(el => el.addEventListener('mousedown', () => setActive(+el.dataset.i)));
   $$('[data-act]').forEach(b => b.onclick = e => {
