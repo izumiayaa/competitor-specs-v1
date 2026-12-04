@@ -4,7 +4,7 @@
  "name": "階段式禮包",
  "type": "階段禮包",
  "tags": [],
- "summary": "",
+ "summary": "兩格免費領取>付費>兩格免費領取>付費",
  "date": "",
  "blocks": [
   {
@@ -12,8 +12,18 @@
    "img": "images/m3fda17ca-188m/a1397349camw.webp",
    "side": "",
    "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 差分（2026-12-04）\n- 版型換了"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda17ca-188m/mx8qkmg0olz.webp",
+   "side": "",
+   "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 00:00"
+ "updated": "2026-12-04 16:43"
 }
