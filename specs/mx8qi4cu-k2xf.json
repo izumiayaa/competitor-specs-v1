@@ -1,0 +1,36 @@
+{
+ "id": "mx8qi4cu-k2xf",
+ "brand": "嚦咕",
+ "name": "繽紛扭蛋禮",
+ "type": "扭蛋機",
+ "tags": [],
+ "summary": "不是常駐規格",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8qi4cu-k2xf/mx8qj2clj81.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qi4cu-k2xf/mx8qj2dgszq.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qi4cu-k2xf/mx8qj2e9cjv.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8qi4cu-k2xf/mx8qj2eucsw.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:41"
+}
