@@ -1,0 +1,42 @@
+{
+ "id": "mx8sbrfj-5h8q",
+ "brand": "王牌",
+ "name": "俱樂部爭霸",
+ "type": "組隊競賽",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8sbrfj-5h8q/mx8scotvzb7.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8sbrfj-5h8q/mx8scou7b09.webp",
+   "side": "Fever Time\n人流",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8sbrfj-5h8q/mx8scouidok.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8sbrfj-5h8q/mx8scouvkee.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mx8sbrfj-5h8q/mx8scovckl3.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 17:32"
+}
