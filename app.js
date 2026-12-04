@@ -149,7 +149,7 @@ function viewHome() {
         }).join('') + '</td>';
       }
       const brandCnt = new Set(inType.map(s => s.brand)).size;
-      body += `<tr><th class="rowh"><a href="#/type/${encodeURIComponent(type)}">${esc(type)}</a><span class="cnt">${brandCnt}/${brands.length}</span></th>${cells}</tr>`;
+      body += `<tr><th class="rowh"><span class="grouptag">${esc(g.group.split('／')[0])}</span><a href="#/type/${encodeURIComponent(type)}">${esc(type)}</a><span class="cnt">${brandCnt}/${brands.length}</span></th>${cells}</tr>`;
     }
     if (body) rows += `<tr class="group"><th colspan="${brands.length + 1}">${esc(g.group)}</th></tr>` + body;
   }
@@ -382,8 +382,9 @@ async function viewSpec(id) {
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${s.type ? `<a href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : '未分類'}</div>
     <div class="spec-head">
       <div class="row1">
-        <div class="title"><div class="brandline">${esc(s.brand)}</div>
-          <h1>${groupOf(s.type) ? `<span class="grouptag">${esc(groupOf(s.type))}</span>` : ''}${s.type ? `<a class="grouptag sub" href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : ''}<span>${esc(s.name)}</span></h1></div>
+        <div class="title">
+          <div class="brandline"><span>${esc(s.brand)}</span>${groupOf(s.type) ? `<span class="grouptag">${esc(groupOf(s.type))}</span>` : ''}${s.type ? `<a class="grouptag alt" href="#/type/${encodeURIComponent(s.type)}">${esc(s.type)}</a>` : ''}</div>
+          <h1>${esc(s.name)}</h1></div>
         <div class="actions">
           <button class="btn" id="copyLink">複製連結</button>
           ${S.edit ? `<a class="btn primary" href="#/edit/${s.id}">編輯</a>` : ''}

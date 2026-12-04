@@ -79,7 +79,9 @@ table.matrix { border-collapse: separate; border-spacing: 0; min-width: 100%; }
 .matrix th.rowh a:hover { color: var(--accent); }
 .matrix th.rowh .cnt { color: var(--ink-3); font-weight: 400; font-size: 12px; margin-left: 4px; }
 .matrix tr.group th { background: var(--line-2); color: var(--ink-2); font-size: 12px; letter-spacing: .08em; position: sticky; left: 0; }
-.matrix td.empty { background: #eceae5; }
+.matrix td.empty { background: #f3f1ec; }
+.matrix th.rowh { white-space: nowrap; }
+.matrix th.rowh .grouptag { height: 18px; font-size: 11px; padding: 0 7px; margin-right: 6px; vertical-align: 1px; }
 .cell-item { display: block; text-decoration: none; padding: 1px 0; line-height: 1.45; }
 .cell-item:hover { color: var(--accent); text-decoration: underline; }
 .cell-item.noimg { color: #7d796f; }
@@ -137,9 +139,10 @@ h1.page { font-size: 22px; margin: 4px 0 6px; }
 .spec-head .row1 { display: flex; align-items: flex-start; gap: 10px; }
 .spec-head .row1 .title { flex: 1; }
 .spec-head .brandline { color: var(--accent); font-weight: 500; }
-.spec-head h1 { margin: 2px 0 6px; font-size: 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.grouptag { font-size: 13px; font-weight: 500; color: #fff; background: var(--ink-2); padding: 2px 10px; border-radius: 999px; text-decoration: none; }
-.grouptag.sub { background: var(--accent-soft); color: var(--accent); }
+.spec-head h1 { margin: 4px 0 6px; font-size: 24px; }
+.spec-head .brandline { display: flex; align-items: center; gap: 8px; }
+.grouptag { display: inline-flex; align-items: center; height: 22px; font-size: 12px; line-height: 1; font-weight: 500; color: #fff; background: var(--ink-2); padding: 0 10px; border-radius: 999px; text-decoration: none; }
+.grouptag.alt { background: var(--accent-soft); color: var(--accent); }
 a.grouptag:hover { filter: brightness(1.1); }
 .spec-head .meta { color: var(--ink-3); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
 .spec-head .summary { margin-top: 10px; color: var(--ink-2); }
