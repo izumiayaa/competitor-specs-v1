@@ -26,7 +26,12 @@
   <button id="newSpec" class="btn primary" hidden>＋ 新增規格</button>
 </header>
 <main id="app"></main>
-<div id="lightbox" hidden><img alt=""></div>
+<div id="lightbox" hidden>
+  <button class="lb-nav prev" data-d="-1" title="上一張（←）">‹</button>
+  <img alt="">
+  <button class="lb-nav next" data-d="1" title="下一張（→）">›</button>
+  <span class="lb-count"></span>
+</div>
 <div id="toast" hidden></div>
 <script src="app.js"></script>
 </body>

@@ -201,7 +201,12 @@ textarea.mdarea {
 /* ---------- 燈箱 / 提示 ---------- */
 #lightbox { position: fixed; inset: 0; background: rgba(20,19,17,.88); z-index: 100; display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px; }
 #lightbox[hidden] { display: none; }
-#lightbox img { max-width: 100%; max-height: 100%; }
+#lightbox img { max-width: calc(100% - 120px); max-height: 100%; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 72px; border: none; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 40px; line-height: 1; cursor: pointer; }
+.lb-nav:hover { background: rgba(255,255,255,.25); }
+.lb-nav.prev { left: 16px; } .lb-nav.next { right: 16px; }
+.lb-nav[hidden] { display: none; }
+.lb-count { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.8); font-size: 13px; }
 #toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 6px; z-index: 110; }
 #toast[hidden] { display: none; }
 .list-recent { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }

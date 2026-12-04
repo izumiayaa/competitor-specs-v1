@@ -680,9 +680,36 @@ function pollPush() {
 }
 
 /* 燈箱 */
-function openLightbox(src) { const lb = $('#lightbox'); $('img', lb).src = src; lb.hidden = false; }
-$('#lightbox').onclick = () => { $('#lightbox').hidden = true; };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
+/* 燈箱：左右鍵／按鈕切換同頁圖片，頭尾循環 */
+const LB = { list: [], i: 0 };
+function showLightbox() {
+  const lb = $('#lightbox');
+  $('img', lb).src = LB.list[LB.i];
+  $('.lb-count', lb).textContent = LB.list.length > 1 ? `${LB.i + 1} / ${LB.list.length}` : '';
+  $$('.lb-nav', lb).forEach(b => { b.hidden = LB.list.length < 2; });
+}
+function openLightbox(src) {
+  LB.list = $$('.blocks .imgbox img').map(im => im.src);
+  LB.i = Math.max(0, LB.list.indexOf(src));
+  if (!LB.list.length) LB.list = [src];
+  showLightbox(); $('#lightbox').hidden = false;
+}
+function stepLightbox(d) {
+  if (LB.list.length < 2) return;
+  LB.i = (LB.i + d + LB.list.length) % LB.list.length;
+  showLightbox();
+}
+$('#lightbox').onclick = e => {
+  const nav = e.target.closest('.lb-nav');
+  if (nav) { stepLightbox(+nav.dataset.d); return; }
+  $('#lightbox').hidden = true;
+};
+document.addEventListener('keydown', e => {
+  if ($('#lightbox').hidden) return;
+  if (e.key === 'Escape') $('#lightbox').hidden = true;
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+});
 app.addEventListener('click', e => {
   const img = e.target.closest('.blocks .imgbox img');
   if (img && !document.body.classList.contains('editing')) openLightbox(img.src);
