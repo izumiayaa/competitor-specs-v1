@@ -18,8 +18,8 @@
   {
    "group": "人流／留存",
    "items": [
-    "回歸任務",
     "人拉人",
+    "回歸任務",
     "免費贈幣",
     "公會",
     "連續登入",
@@ -96,5 +96,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 7
+ "rev": 8
 }
