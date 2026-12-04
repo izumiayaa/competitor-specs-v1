@@ -291,7 +291,7 @@ class Server6(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    url = f"http://{MACHINE or 'localhost'}:{PORT}/"
+    url = f"http://localhost:{PORT}/"
     try:
         srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     except OSError:
