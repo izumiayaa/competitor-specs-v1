@@ -4,22 +4,22 @@
  "name": "登入踢金",
  "type": "免費贈幣",
  "tags": [],
- "summary": "",
+ "summary": "登入後按 SPIN 抽取本次轉盤指中的獎項。",
  "date": "",
  "blocks": [
   {
    "t": "pair",
    "img": "images/m3fda15ca-lcek/a117ac10cyot.webp",
-   "side": "登入後可從中央 SPIN 啟動足球主題轉盤，各扇區展示不同獎品。",
+   "side": "登入後按 SPIN 抽取本次轉盤指中的獎項。\n\n紀錄時這一檔的數值為：綠色轉盤可見紅寶石 5、10、100、1,000，以及不同道具 1、2 或 5 份。",
    "below": ""
   },
   {
    "t": "pair",
    "img": "images/m3fda15ca-lcek/a117d5e4aebi.webp",
-   "side": "轉盤另有藍底獎區，中央仍以 SPIN 啟動，各扇區展示不同獎品。",
+   "side": "此檔使用道具及卡片獎池，按 SPIN 抽取一項，以停下的扇區決定獎品。",
    "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 17:09"
+ "updated": "2026-12-04 17:26"
 }
