@@ -1,0 +1,18 @@
+{
+ "id": "mx8plxu1-a5gq",
+ "brand": "星城",
+ "name": "星城回饋卡",
+ "type": "其他儲值",
+ "tags": [],
+ "summary": "夾在禮包內，購買後隔日可領取登入回饋",
+ "date": "2026-12-04",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mx8plxu1-a5gq/mx8pnbfkthf.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-04 16:17"
+}
