@@ -22,6 +22,14 @@ DATA = os.path.join(ROOT, "data")
 ID_RE = re.compile(r"^[a-z0-9-]{4,40}$")
 IMG_RE = re.compile(r"^[a-z0-9-]{1,60}\.(webp|png|jpg)$")
 
+MACHINE = (os.environ.get("COMPUTERNAME") or "").lower()  # 這台電腦的名字，可用 http://<電腦名>:8790 開
+
+
+def is_local_name(h):
+    """只接受指向本機的名稱；伺服器本身也只綁本機位址，區網其他電腦連不進來。"""
+    return h in ("localhost", "127.0.0.1", "[::1]") or (MACHINE and h == MACHINE) or h.endswith(".localhost")
+
+
 push_state = {"status": "idle", "message": "", "time": 0}
 push_lock = threading.Lock()
 push_pending = threading.Event()
@@ -74,8 +82,10 @@ def rebuild_index():
 
 
 def git(*args):
+    # 背景執行（pythonw）時，不要每次上傳都閃出黑色視窗
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", creationflags=flags)
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -126,9 +136,10 @@ class Handler(SimpleHTTPRequestHandler):
         return self.rfile.read(n)
 
     def local_only(self):
-        host = (self.headers.get("Host") or "").split(":")[0]
-        origin = self.headers.get("Origin") or ""
-        if host not in ("localhost", "127.0.0.1") or (origin and not re.match(r"^http://(localhost|127\.0\.0\.1):\d+$", origin)):
+        host = re.sub(r":\d+$", "", (self.headers.get("Host") or "")).lower()
+        origin = (self.headers.get("Origin") or "").lower()
+        origin_host = re.sub(r"^http://|:\d+$", "", origin)
+        if not is_local_name(host) or (origin and not (origin.startswith("http://") and is_local_name(origin_host))):
             self.send_json({"error": "forbidden"}, 403)
             return False
         return True
@@ -275,13 +286,29 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_json({"error": "not found"}, 404)
 
 
+class Server6(ThreadingHTTPServer):
+    address_family = __import__("socket").AF_INET6
+
+
 if __name__ == "__main__":
+    url = f"http://{MACHINE or 'localhost'}:{PORT}/"
+    try:
+        srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError:
+        # 已經有一份在跑（例如開機自動啟動的那份）：直接打開網頁就好
+        print("編輯模式已經在背景執行中：" + url)
+        if "--no-browser" not in os.sys.argv:
+            webbrowser.open(url)
+        raise SystemExit(0)
+    try:  # 電腦名稱可能先解析成 IPv6 本機位址 ::1，兩個都聽
+        srv6 = Server6(("::1", PORT), Handler)
+        threading.Thread(target=srv6.serve_forever, daemon=True).start()
+    except OSError:
+        pass
     os.makedirs(SPECS, exist_ok=True)
     os.makedirs(IMAGES, exist_ok=True)
     rebuild_index()
     threading.Thread(target=push_worker, daemon=True).start()
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    url = f"http://localhost:{PORT}/"
     print("競品規格庫（編輯模式）：" + url)
     print("關閉這個視窗就會停止。")
     if "--no-browser" not in os.sys.argv:
