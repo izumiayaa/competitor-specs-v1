@@ -38,8 +38,24 @@
    "img": "images/m3fda16c5-3ee0/a12bcd299vfs.webp",
    "side": "另一款機台以展示櫃列出獎項，右側依序列出階段獎勵。",
    "below": ""
+  },
+  {
+   "t": "md",
+   "md": "---\n### 差分（2026-12-04）\n- 優化扭蛋機介面了"
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/mx8rstn1aka.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/m3fda16c5-3ee0/mx8rstne3nx.webp",
+   "side": "",
+   "below": ""
   }
  ],
  "source": "舊表匯入",
- "updated": "2026-12-04 17:09"
+ "updated": "2026-12-04 17:17"
 }
