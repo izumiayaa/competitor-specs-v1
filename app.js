@@ -72,6 +72,28 @@ function dialog(message, opts = {}) {
 }
 const ask = (msg, opts) => dialog(msg, opts);                      // 是／否
 const askText = (msg, def = '', opts = {}) => dialog(msg, { ...opts, input: def }); // 輸入文字
+const PENCIL = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 0l.7.7a1.5 1.5 0 0 1 0 2.1L5.6 13.2 2 14l.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 3.2l2.8 2.8" stroke="currentColor" stroke-width="1.4"/></svg>';
+const pencilBtn = (attrs = '', title = '改名') => `<button class="iconbtn" title="${title}" ${attrs}>${PENCIL}</button>`;
+// 原地改名：把名稱換成輸入框。Enter／離開＝確定，Esc＝取消；回傳新名稱，沒改或取消回傳 null
+function inlineEdit(el) {
+  return new Promise(done => {
+    const old = el.textContent.trim();
+    const inp = document.createElement('input');
+    inp.className = 'inline-edit'; inp.value = old;
+    inp.style.width = Math.max(6, [...old].length * 1.15 + 3) + 'em';
+    el.replaceWith(inp); inp.focus(); inp.select();
+    let fin = false;
+    const end = v => { if (fin) return; fin = true; inp.replaceWith(el); done(v && v !== old ? v : null); };
+    inp.onkeydown = e => {
+      if (e.key === 'Enter') { e.preventDefault(); end(inp.value.trim()); }
+      if (e.key === 'Escape') { e.preventDefault(); end(null); }
+      e.stopPropagation();
+    };
+    inp.onblur = () => end(inp.value.trim());
+    inp.onmousedown = e => e.stopPropagation();
+    inp.ondragstart = e => { e.preventDefault(); e.stopPropagation(); };
+  });
+}
 const today = () => new Date().toISOString().slice(0, 10);
 const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 
@@ -245,7 +267,6 @@ function viewType(type) {
         <select id="moveGroup"><option value="">移到別的大類…</option>
           ${S.meta.types.filter(g => g.group !== group).map(g => `<option>${esc(g.group)}</option>`).join('')}
           <option value="__new">＋ 新大類…</option></select>
-        ${type !== '（未分類）' ? '<button class="btn small" id="renameType">子類別改名</button>' : ''}
         <span class="hint">勾選卡片左上角，可以把多份規格一起移到別的子類別</span>
       </div>
     </div>` : '';
@@ -264,7 +285,7 @@ function viewType(type) {
     : cardHTML(s);
   app.innerHTML = `
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${esc(group || '未分類')} ›</div>
-    <h1 class="page">${esc(type)}</h1>
+    <h1 class="page"><span class="tname">${esc(type)}</span>${S.edit && type !== '（未分類）' ? pencilBtn('id="renameType"', '子類別改名') : ''}</h1>
     <div class="sub">${have.size} 個平台有做，共 ${list.length} 份規格${missing.length ? `　·　沒做：${missing.map(esc).join('、')}` : ''}</div>
     ${brandFilterHTML()}
     ${tools}
@@ -291,8 +312,11 @@ function viewType(type) {
   };
   const rn = $('#renameType');
   if (rn) rn.onclick = async () => {
-    const n = (await askText('用到這個子類別的規格會一起改。改成已經存在的子類別名稱，就等於把兩個合併。', type, { title: `「${type}」改名`, okText: '改名' })) || '';
-    if (!n || n === type) return;
+    rn.hidden = true;
+    const n = await inlineEdit($('.tname'));
+    rn.hidden = false;
+    if (!n) return;
+    if (S.meta.types.some(g => g.items.includes(n)) && !await ask(`這頁的規格會併到「${n}」，「${type}」會從清單移除。`, { title: `把「${type}」合併到「${n}」？`, okText: '合併' })) return;
     const r = await fetch('api/rename-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ old: type, new: n }) });
     if (!r.ok) return toast('改名失敗');
@@ -342,21 +366,20 @@ function viewSettings() {
   const gCount = g => g.items.reduce((n, t) => n + tCount(t), 0);
   const B = S.meta.brands, G = S.meta.types;
   const tools = (kind, attrs, first, last, canDel, delTip) => `
-    <button class="btn small" data-act="rename" ${attrs}>改名</button>
     <button class="btn small" data-act="up" ${attrs} ${first ? 'disabled' : ''}>↑</button>
     <button class="btn small" data-act="down" ${attrs} ${last ? 'disabled' : ''}>↓</button>
     <button class="btn small danger" data-act="del" ${attrs} ${canDel ? '' : `disabled title="${delTip}"`}>刪除</button>`;
 
   app.innerHTML = `<div class="settings">
     <h1 class="page">設定</h1>
-    <div class="sub">調整覆蓋率矩陣的欄與列。可以拖曳 ⋮⋮ 或按 ↑↓ 排序；改名時，用到這個名稱的規格會一起改。修改會存檔並上傳，公開頁也會跟著變。</div>
+    <div class="sub">調整覆蓋率矩陣的欄與列。可以拖曳 ⋮⋮ 或按 ↑↓ 排序；點名稱旁的鉛筆可以直接改名，用到這個名稱的規格會一起改。修改會存檔並上傳，公開頁也會跟著變。</div>
     <div class="settings-grid">
       <section>
         <h2>競品（矩陣的欄）</h2>
         <div class="setlist">${B.map((b, i) => `
           <div class="setrow" draggable="true" data-kind="brand" data-i="${i}">
             <span class="grip" title="拖曳排序">⋮⋮</span>
-            <span class="sname">${esc(b)}</span>
+            <span class="sname">${esc(b)}</span>${pencilBtn(`data-act="rename" data-kind="brand" data-i="${i}"`)}
             <span class="scnt">${bCount(b)} 份</span>
             ${tools('brand', `data-kind="brand" data-i="${i}"`, i === 0, i === B.length - 1, !bCount(b), '還有規格，不能刪')}
           </div>`).join('')}
@@ -369,14 +392,14 @@ function viewSettings() {
           <div class="setgroup" data-gi="${gi}">
             <div class="setrow grouprow" draggable="true" data-kind="group" data-gi="${gi}">
               <span class="grip" title="拖曳排序大類">⋮⋮</span>
-              <span class="grouptag">${esc(g.group)}</span>
+              <span class="grouptag sname">${esc(g.group)}</span>${pencilBtn(`data-act="rename" data-kind="group" data-gi="${gi}"`)}
               <span class="scnt">${g.items.length} 個子類別・${gCount(g)} 份</span>
               ${tools('group', `data-kind="group" data-gi="${gi}"`, gi === 0, gi === G.length - 1, !g.items.length, '底下還有子類別，不能刪')}
             </div>
             ${g.items.map((t, ti) => `
               <div class="setrow itemrow" draggable="true" data-kind="type" data-gi="${gi}" data-ti="${ti}">
                 <span class="grip" title="拖曳排序，也可以拖到別的大類">⋮⋮</span>
-                <span class="sname">${esc(t)}</span>
+                <span class="sname">${esc(t)}</span>${pencilBtn(`data-act="rename" data-kind="type" data-gi="${gi}" data-ti="${ti}"`)}
                 <span class="scnt">${tCount(t)} 份</span>
                 ${tools('type', `data-kind="type" data-gi="${gi}" data-ti="${ti}"`, ti === 0, ti === g.items.length - 1, !tCount(t), '還有規格，不能刪；可先在類型頁把規格移走')}
               </div>`).join('')}
@@ -398,6 +421,11 @@ function viewSettings() {
   $$('[data-act]', app).forEach(btn => btn.onclick = async () => {
     const { act, kind } = btn.dataset;
     const i = +btn.dataset.i, gi = +btn.dataset.gi, ti = +btn.dataset.ti;
+    const editName = async () => { // 原地改名：名稱變輸入框，改名期間這列暫停拖曳
+      const row = btn.closest('.setrow'); row.draggable = false; btn.hidden = true;
+      const n = await inlineEdit(row.querySelector('.sname'));
+      row.draggable = true; btn.hidden = false; return n;
+    };
     if (kind === 'brand') {
       const b = B[i];
       if (act === 'up') { swap(B, i, i - 1); return commit(); }
@@ -405,8 +433,9 @@ function viewSettings() {
       if (act === 'del') { if (await ask('這個平台目前沒有任何規格，刪除後會從矩陣和下拉選單中移除。', { title: `刪除平台「${b}」？`, okText: '刪除', danger: true })) { B.splice(i, 1); commit(); } return; }
       if (act === 'add') { const n = await askText('會加在最後面。', '', { title: '新增平台', okText: '新增', placeholder: '平台名稱' }); if (n && !B.includes(n)) { B.push(n); commit(); } return; }
       if (act === 'rename') {
-        const n = await askText(`「${b}」的 ${bCount(b)} 份規格會一起改。改成已經存在的平台名稱，就等於把兩個合併。`, b, { title: '平台改名', okText: '改名' });
-        if (!n || n === b) return;
+        const n = await editName();
+        if (!n) return;
+        if (B.includes(n) && !await ask(`「${b}」的 ${bCount(b)} 份規格會併到「${n}」，「${b}」會從清單移除。`, { title: `把「${b}」合併到「${n}」？`, okText: '合併' })) return viewSettings();
         const res = await post('api/rename-brand', { old: b, new: n });
         if (res) { toast(`已改名，更新了 ${res.renamed} 份規格`); viewSettings(); }
         return;
@@ -419,8 +448,8 @@ function viewSettings() {
       if (act === 'del') { if (await ask('這個大類底下已經沒有子類別。', { title: `刪除大類「${g.group}」？`, okText: '刪除', danger: true })) { G.splice(gi, 1); commit(); } return; }
       if (act === 'add') { const n = await askText('會加在最下面，之後可以再拖曳調整。', '', { title: '新增大類', okText: '新增', placeholder: '例如：節慶' }); if (n && !G.some(x => x.group === n)) { G.push({ group: n, items: [] }); commit(); } return; }
       if (act === 'rename') {
-        const n = await askText('大類只是分組，改名不會動到規格本身。', g.group, { title: '大類改名', okText: '改名' });
-        if (!n || n === g.group) return;
+        const n = await editName();
+        if (!n) return;
         if (G.some(x => x.group === n)) return toast(`已經有「${n}」這個大類了`, 3000, 'warn');
         g.group = n; return commit();
       }
@@ -438,8 +467,9 @@ function viewSettings() {
       if (act === 'down') { swap(g.items, ti, ti + 1); return commit(); }
       if (act === 'del') { if (await ask('這個子類別目前沒有任何規格。', { title: `刪除子類別「${t}」？`, okText: '刪除', danger: true })) { g.items.splice(ti, 1); commit(); } return; }
       if (act === 'rename') {
-        const n = await askText(`「${t}」的 ${tCount(t)} 份規格會一起改。改成已經存在的子類別名稱，就等於把兩個合併。`, t, { title: '子類別改名', okText: '改名' });
-        if (!n || n === t) return;
+        const n = await editName();
+        if (!n) return;
+        if (G.some(x => x.items.includes(n)) && !await ask(`「${t}」的 ${tCount(t)} 份規格會併到「${n}」，「${t}」會從清單移除。`, { title: `把「${t}」合併到「${n}」？`, okText: '合併' })) return viewSettings();
         const res = await post('api/rename-type', { old: t, new: n });
         if (res) { toast(`已改名，更新了 ${res.renamed} 份規格`); viewSettings(); }
       }
