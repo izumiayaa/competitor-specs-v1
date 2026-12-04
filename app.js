@@ -43,6 +43,31 @@ function brandOrder() {
   for (const s of S.index) if (s.brand && !list.includes(s.brand)) list.push(s.brand);
   return list;
 }
+/* 篩選競品：存在這台瀏覽器，不影響別人 */
+function hiddenBrands() {
+  try { return new Set(JSON.parse(localStorage.getItem('hiddenBrands') || '[]')); } catch { return new Set(); }
+}
+function setHiddenBrands(set) {
+  try { localStorage.setItem('hiddenBrands', JSON.stringify([...set])); } catch {}
+}
+const visibleBrands = () => { const h = hiddenBrands(); return brandOrder().filter(b => !h.has(b)); };
+function brandFilterHTML() {
+  const h = hiddenBrands();
+  return `<div class="filters">
+    <span class="label">篩選競品</span>
+    ${brandOrder().map(b => `<button class="chip ${h.has(b) ? '' : 'on'}" data-brand="${esc(b)}">${esc(b)}</button>`).join('')}
+    ${h.size ? '<button class="chip add" data-brand-all>顯示全部</button>' : ''}
+    <span class="stat">只存在這台瀏覽器</span>
+  </div>`;
+}
+function bindBrandFilter(rerender) {
+  $$('.chip[data-brand]').forEach(c => c.onclick = () => {
+    const h = hiddenBrands(), b = c.dataset.brand;
+    h.has(b) ? h.delete(b) : h.add(b);
+    setHiddenBrands(h); rerender();
+  });
+  const all = $('[data-brand-all]'); if (all) all.onclick = () => { setHiddenBrands(new Set()); rerender(); };
+}
 function typeGroups() {
   const groups = S.meta.types.map(g => ({ group: g.group, items: [...g.items] }));
   const known = new Set(groups.flatMap(g => g.items));
@@ -85,6 +110,7 @@ async function route() {
   if (parts[0] === 'spec' && parts[1]) return viewSpec(parts[1]);
   if (parts[0] === 'type' && parts[1]) return viewType(parts.slice(1).join('/'));
   if (parts[0] === 'recent') return viewRecent();
+  if (parts[0] === 'settings' && S.edit) return viewSettings();
   if (parts[0] === 'edit' && parts[1] && S.edit) return startEdit(parts[1]);
   if (parts[0] === 'new' && S.edit) return startNew();
   return viewHome();
@@ -102,15 +128,15 @@ window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault()
 
 /* ---------- 首頁：覆蓋率矩陣 ---------- */
 function viewHome() {
-  document.title = '競品規格庫';
-  const brands = brandOrder();
+  document.title = '慶宜的競品規格庫';
+  const brands = visibleBrands();
   const groups = typeGroups();
-  const shown = S.index.filter(matches);
+  const shown = S.index.filter(s => brands.includes(s.brand) && matches(s));
   let rows = '';
   for (const g of groups) {
     let body = '';
     for (const type of g.items) {
-      const inType = S.index.filter(s => (s.type || '（未分類）') === type);
+      const inType = S.index.filter(s => (s.type || '（未分類）') === type && brands.includes(s.brand));
       const hits = inType.filter(matches);
       if (filtering() && !hits.length) continue;
       let cells = '';
@@ -127,22 +153,14 @@ function viewHome() {
     }
     if (body) rows += `<tr class="group"><th colspan="${brands.length + 1}">${esc(g.group)}</th></tr>` + body;
   }
-  const tags = allTags();
   app.innerHTML = `
-    <div class="filters">
-      <span class="label">機制標籤</span>
-      ${tags.map(t => `<button class="chip ${S.tagFilter.has(t) ? 'on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}
-      ${S.tagFilter.size ? '<button class="chip add" data-clear>清除</button>' : ''}
-      <span class="stat">${filtering() ? `符合 ${shown.length} 筆 / ` : ''}共 ${S.index.length} 份規格、${brands.length} 個平台　·　格子內灰字＝還沒有截圖；點類型名稱可並排比較</span>
-    </div>
+    ${brandFilterHTML()}
+    <div class="sub" style="margin:-6px 0 12px">${filtering() ? `搜尋符合 ${shown.length} 筆　·　` : ''}顯示 ${brands.length} 個平台、${shown.length} 份規格　·　灰字＝還沒有截圖；點類型名稱可並排比較</div>
     <div class="matrix-wrap"><table class="matrix">
       <thead><tr><th class="rowh">功能類型</th>${brands.map(b => `<th>${esc(b)}</th>`).join('')}</tr></thead>
       <tbody>${rows || `<tr><td colspan="${brands.length + 1}" class="notice">沒有符合的規格</td></tr>`}</tbody>
     </table></div>`;
-  $$('.chip[data-tag]').forEach(c => c.onclick = () => {
-    const t = c.dataset.tag; S.tagFilter.has(t) ? S.tagFilter.delete(t) : S.tagFilter.add(t); viewHome();
-  });
-  const clr = $('[data-clear]'); if (clr) clr.onclick = () => { S.tagFilter.clear(); viewHome(); };
+  bindBrandFilter(viewHome);
 }
 
 /* ---------- 分類樹工具 ---------- */
@@ -170,10 +188,10 @@ function typeOptions(cur) {
 
 /* ---------- 類型頁：並排比較（編輯模式可批次整理） ---------- */
 function viewType(type) {
-  document.title = type + '｜競品規格庫';
+  document.title = type + '｜慶宜的競品規格庫';
   if (S.selType !== type) { S.sel = new Set(); S.selType = type; }
-  const order = brandOrder();
-  const list = S.index.filter(s => (s.type || '（未分類）') === type && matches(s))
+  const order = visibleBrands();
+  const list = S.index.filter(s => (s.type || '（未分類）') === type && order.includes(s.brand) && matches(s))
     .sort((a, b) => order.indexOf(a.brand) - order.indexOf(b.brand));
   const have = new Set(list.map(s => s.brand));
   const missing = order.filter(b => !have.has(b));
@@ -186,14 +204,18 @@ function viewType(type) {
           ${S.meta.types.filter(g => g.group !== group).map(g => `<option>${esc(g.group)}</option>`).join('')}
           <option value="__new">＋ 新大類…</option></select>
         ${type !== '（未分類）' ? '<button class="btn small" id="renameType">子類別改名</button>' : ''}
+        <span class="hint">勾選卡片左上角，可以把多份規格一起移到別的子類別</span>
       </div>
-      <div class="row">
-        <span class="label">批次整理</span>
-        <button class="btn small" id="selAll">${list.length && list.every(s => S.sel.has(s.id)) ? '取消全選' : '全選'}</button>
-        <span>已選 <b id="selCount">${S.sel.size}</b> 份，移到</span>
-        <select id="moveTo"><option value="">— 選子類別 —</option>${typeOptions('')}<option value="__new">＋ 新子類別…</option></select>
-        <button class="btn primary small" id="doMove">移動</button>
-      </div>
+    </div>` : '';
+  const selbar = S.edit && S.sel.size ? `
+    <div class="savebar selbar">
+      <span>已選 <b>${S.sel.size}</b> 份</span>
+      <button class="btn small" id="selAll">${list.every(s => S.sel.has(s.id)) ? '取消全選' : '全選這頁'}</button>
+      <span class="hint"></span>
+      <span>移到</span>
+      <select id="moveTo"><option value="">— 選子類別 —</option>${typeOptions('')}<option value="__new">＋ 新子類別…</option></select>
+      <button class="btn primary" id="doMove">移動</button>
+      <button class="btn" id="selClear">取消選取</button>
     </div>` : '';
   const card = s => S.edit
     ? `<div class="selcard ${S.sel.has(s.id) ? 'sel' : ''}" data-id="${s.id}"><input type="checkbox" ${S.sel.has(s.id) ? 'checked' : ''} title="勾選後可批次移動">${cardHTML(s)}</div>`
@@ -202,16 +224,42 @@ function viewType(type) {
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${esc(group || '未分類')} ›</div>
     <h1 class="page">${esc(type)}</h1>
     <div class="sub">${have.size} 個平台有做，共 ${list.length} 份規格${missing.length ? `　·　沒做：${missing.map(esc).join('、')}` : ''}</div>
+    ${brandFilterHTML()}
     ${tools}
-    <div class="cards">${list.map(card).join('') || '<div class="notice">沒有規格</div>'}</div>`;
+    <div class="cards ${S.sel.size ? 'selecting' : ''}">${list.map(card).join('') || '<div class="notice">沒有規格</div>'}</div>
+    ${selbar}`;
+  bindBrandFilter(() => viewType(type));
   if (!S.edit) return;
 
   $$('.selcard input').forEach(cb => cb.onchange = () => {
     const id = cb.closest('.selcard').dataset.id;
     cb.checked ? S.sel.add(id) : S.sel.delete(id);
-    cb.closest('.selcard').classList.toggle('sel', cb.checked);
-    $('#selCount').textContent = S.sel.size;
+    viewType(type);
   });
+  $('#moveGroup').onchange = async e => {
+    let g = e.target.value;
+    if (!g) return;
+    if (g === '__new') { g = await addGroup(); if (!g) { e.target.value = ''; return; } }
+    S.meta.types.forEach(x => { x.items = x.items.filter(t => t !== type); });
+    S.meta.types.find(x => x.group === g).items.push(type);
+    await saveMeta(); pollPush();
+    toast(`「${type}」已移到大類「${g}」`);
+    viewType(type);
+  };
+  const rn = $('#renameType');
+  if (rn) rn.onclick = async () => {
+    const n = (prompt(`「${type}」改名為：（若改成已存在的子類別，就等於合併）`, type) || '').trim();
+    if (!n || n === type) return;
+    const r = await fetch('api/rename-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ old: type, new: n }) });
+    if (!r.ok) return toast('改名失敗');
+    const res = await r.json();
+    S.meta = res.meta; await loadIndex(); pollPush();
+    toast(`已改名，更新了 ${res.renamed} 份規格`);
+    location.hash = '#/type/' + encodeURIComponent(n);
+  };
+  if (!S.sel.size) return;
+  $('#selClear').onclick = () => { S.sel = new Set(); viewType(type); };
   $('#selAll').onclick = () => {
     const all = list.every(s => S.sel.has(s.id));
     list.forEach(s => all ? S.sel.delete(s.id) : S.sel.add(s.id));
@@ -239,33 +287,62 @@ function viewType(type) {
     toast(`已移動 ${moved} 份到「${to}」`);
     viewType(type);
   };
-  $('#moveGroup').onchange = async e => {
-    let g = e.target.value;
-    if (!g) return;
-    if (g === '__new') { g = await addGroup(); if (!g) { e.target.value = ''; return; } }
-    S.meta.types.forEach(x => { x.items = x.items.filter(t => t !== type); });
-    S.meta.types.find(x => x.group === g).items.push(type);
-    await saveMeta(); pollPush();
-    toast(`「${type}」已移到大類「${g}」`);
-    viewType(type);
+}
+
+/* ---------- 設定：競品順序（存在 meta.json，大家看到的矩陣欄位順序都會跟著變） ---------- */
+function viewSettings() {
+  document.title = '設定｜慶宜的競品規格庫';
+  const known = new Set(S.meta.brands);
+  for (const s of S.index) if (s.brand && !known.has(s.brand)) { S.meta.brands.push(s.brand); known.add(s.brand); }
+  const count = b => S.index.filter(s => s.brand === b).length;
+  const withImg = b => S.index.filter(s => s.brand === b && s.imgCount).length;
+  app.innerHTML = `<div class="settings">
+    <h1 class="page">設定</h1>
+    <div class="sub">競品順序就是覆蓋率矩陣的欄位順序。這裡的修改會存檔並上傳，公開頁也會跟著變。</div>
+    <h2>競品順序</h2>
+    <div class="brandlist">${S.meta.brands.map((b, i) => `
+      <div class="brandrow" draggable="true" data-i="${i}">
+        <span class="grip" title="拖曳排序">⋮⋮</span>
+        <span class="bname">${esc(b)}</span>
+        <span class="bcnt">${count(b)} 份規格・${withImg(b)} 份有圖</span>
+        <button class="btn small" data-mv="-1" data-i="${i}" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="btn small" data-mv="1" data-i="${i}" ${i === S.meta.brands.length - 1 ? 'disabled' : ''}>↓</button>
+        <button class="btn small danger" data-delb="${i}" ${count(b) ? 'disabled title="還有規格，不能刪"' : ''}>刪除</button>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:10px"><button class="btn" id="addBrand">＋ 新增平台</button></div>
+  </div>`;
+  const commit = async () => { await saveMeta(); pollPush(); viewSettings(); };
+  $$('[data-mv]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, j = i + +b.dataset.mv, a = S.meta.brands;
+    [a[i], a[j]] = [a[j], a[i]]; commit();
+  });
+  $$('[data-delb]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.delb;
+    if (confirm(`刪除平台「${S.meta.brands[i]}」？`)) { S.meta.brands.splice(i, 1); commit(); }
+  });
+  $('#addBrand').onclick = () => {
+    const n = (prompt('新平台名稱') || '').trim();
+    if (n && !S.meta.brands.includes(n)) { S.meta.brands.push(n); commit(); }
   };
-  const rn = $('#renameType');
-  if (rn) rn.onclick = async () => {
-    const n = (prompt(`「${type}」改名為：（若改成已存在的子類別，就等於合併）`, type) || '').trim();
-    if (!n || n === type) return;
-    const r = await fetch('api/rename-type', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ old: type, new: n }) });
-    if (!r.ok) return toast('改名失敗');
-    const res = await r.json();
-    S.meta = res.meta; await loadIndex(); pollPush();
-    toast(`已改名，更新了 ${res.renamed} 份規格`);
-    location.hash = '#/type/' + encodeURIComponent(n);
-  };
+  let from = -1;
+  $$('.brandrow').forEach(row => {
+    row.addEventListener('dragstart', () => { from = +row.dataset.i; row.classList.add('dragging'); });
+    row.addEventListener('dragend', () => row.classList.remove('dragging'));
+    row.addEventListener('dragover', e => { e.preventDefault(); row.classList.add('over'); });
+    row.addEventListener('dragleave', () => row.classList.remove('over'));
+    row.addEventListener('drop', e => {
+      e.preventDefault(); e.stopPropagation();
+      const to = +row.dataset.i;
+      if (from < 0 || from === to) return;
+      const [b] = S.meta.brands.splice(from, 1); S.meta.brands.splice(to, 0, b); from = -1; commit();
+    });
+  });
 }
 
 /* ---------- 最近更新 ---------- */
 function viewRecent() {
-  document.title = '最近更新｜競品規格庫';
+  document.title = '最近更新｜慶宜的競品規格庫';
   const list = S.index.filter(matches).sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).slice(0, 150);
   app.innerHTML = `<h1 class="page">最近更新</h1><div class="sub">依最後修改時間排序</div>
     <div class="list-recent">${list.map(s => `<a href="#/spec/${s.id}"><span class="t">${esc(s.updated || '')}</span><span>${esc(s.brand)}</span><span><b>${esc(s.name)}</b>　<span class="t">${esc(s.type)}</span></span><span class="t">${s.imgCount} 張截圖</span></a>`).join('')}</div>`;
@@ -370,7 +447,7 @@ function blockEdit(b, i) {
 function renderEditor() {
   const d = S.draft;
   document.body.classList.add('editing');
-  document.title = (S.isNew ? '新增規格' : '編輯：' + d.name) + '｜競品規格庫';
+  document.title = (S.isNew ? '新增規格' : '編輯：' + d.name) + '｜慶宜的競品規格庫';
   const tags = [...new Set([...allTags(), ...d.tags])];
   app.innerHTML = `<div class="spec">
     <div class="crumbs"><a href="#/">覆蓋率矩陣</a> › ${S.isNew ? '新增規格' : '編輯規格'}</div>
@@ -629,6 +706,7 @@ async function loadIndex() { S.index = await getJSON('data/index.json', []); }
   badge.textContent = S.edit ? '本機編輯模式' : '唯讀';
   badge.classList.toggle('edit', S.edit);
   $('#newSpec').hidden = !S.edit;
+  $('#navSettings').hidden = !S.edit;
   $('#newSpec').onclick = () => { location.hash = '#/new'; };
   route();
 })();
