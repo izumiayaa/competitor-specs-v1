@@ -8,6 +8,12 @@
  "date": "",
  "blocks": [
   {
+   "t": "pair",
+   "img": "images/m3fda15ba-jiv6/mx8pxqu4nkw.webp",
+   "side": "",
+   "below": ""
+  },
+  {
    "t": "md",
    "md": "---\n### 差分（2026-12-04）\n- 換皮!這好像是預設主題"
   },
