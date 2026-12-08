@@ -70,7 +70,8 @@
     "活動檔期一覽",
     "商城",
     "任務系統",
-    "其他功能"
+    "其他功能",
+    "遊戲大廳"
    ]
   },
   {
@@ -99,5 +100,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 33
+ "rev": 34
 }
