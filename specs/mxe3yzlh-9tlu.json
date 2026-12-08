@@ -1,0 +1,30 @@
+{
+ "id": "mxe3yzlh-9tlu",
+ "brand": "包你發",
+ "name": "紅紫狂潮",
+ "type": "商城",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-08",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxe3yzlh-9tlu/mxe40062hwf.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxe3yzlh-9tlu/mxe40071524.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxe3yzlh-9tlu/mxe4007877i.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-08 10:57"
+}
