@@ -80,6 +80,10 @@
    "items": [
     "2026聖誕節"
    ]
+  },
+  {
+   "group": "帳號價值",
+   "items": []
   }
  ],
  "tags": [
@@ -94,5 +98,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 25
+ "rev": 26
 }
