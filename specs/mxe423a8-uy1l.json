@@ -1,0 +1,24 @@
+{
+ "id": "mxe423a8-uy1l",
+ "brand": "包你發",
+ "name": "遊戲資料夾",
+ "type": "遊戲大廳",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-08",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxe423a8-uy1l/mxe42krxu7y.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxe423a8-uy1l/mxe42ks5bwk.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-08 10:59"
+}
