@@ -42,7 +42,8 @@
     "打年獸",
     "排行榜",
     "組隊競賽",
-    "限時高押注"
+    "限時高押注",
+    "活動幣"
    ]
   },
   {
@@ -100,5 +101,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 34
+ "rev": 35
 }
