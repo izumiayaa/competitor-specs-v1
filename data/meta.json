@@ -39,7 +39,6 @@
     "集字",
     "格子地圖",
     "養成等待類",
-    "年貨街",
     "打年獸",
     "排行榜",
     "組隊競賽",
@@ -101,5 +100,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 31
+ "rev": 32
 }
