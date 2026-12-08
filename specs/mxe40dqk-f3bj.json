@@ -1,0 +1,30 @@
+{
+ "id": "mxe40dqk-f3bj",
+ "brand": "包你發",
+ "name": "閃耀寶石季",
+ "type": "階段性任務",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-08",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxe40dqk-f3bj/mxe419bjlim.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxe40dqk-f3bj/mxe419bpceo.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxe40dqk-f3bj/mxe419buzoz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-08 10:58"
+}
