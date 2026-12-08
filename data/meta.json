@@ -69,7 +69,6 @@
     "通行證",
     "新機操作",
     "活動檔期一覽",
-    "VIP",
     "其他功能",
     "商城",
     "任務系統"
@@ -84,6 +83,7 @@
   {
    "group": "帳號價值",
    "items": [
+    "VIP",
     "成就系統"
    ]
   }
@@ -100,5 +100,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 27
+ "rev": 28
 }
