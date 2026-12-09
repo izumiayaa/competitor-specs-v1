@@ -1,0 +1,24 @@
+{
+ "id": "mxfkohmj-1oj4",
+ "brand": "明星三缺一",
+ "name": "3日/7日卡",
+ "type": "月卡",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-09",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxfkohmj-1oj4/mxfkoug7nn0.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxfkohmj-1oj4/mxfkougfq0v.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-09 11:32"
+}
