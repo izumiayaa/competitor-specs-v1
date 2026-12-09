@@ -1,0 +1,24 @@
+{
+ "id": "mxflbv9v-2wn5",
+ "brand": "明星三缺一",
+ "name": "卡冊",
+ "type": "集字",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-09",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxflbv9v-2wn5/mxfldgurn7y.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxflbv9v-2wn5/mxfldgv0o06.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-09 11:52"
+}
