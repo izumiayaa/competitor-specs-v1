@@ -23,7 +23,8 @@
     "回歸任務",
     "免費贈幣",
     "連續登入",
-    "指定時間領獎"
+    "指定時間領獎",
+    "養成"
    ]
   },
   {
@@ -101,5 +102,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 36
+ "rev": 37
 }
