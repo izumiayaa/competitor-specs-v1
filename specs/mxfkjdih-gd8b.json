@@ -1,7 +1,7 @@
 {
  "id": "mxfkjdih-gd8b",
  "brand": "明星三缺一",
- "name": "新手進度包",
+ "name": "任務進度包",
  "type": "其他儲值",
  "tags": [],
  "summary": "800%回饋(任務)",
@@ -18,7 +18,13 @@
    "img": "images/mxfkjdih-gd8b/mxfkkipvgha.webp",
    "side": "",
    "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxfkjdih-gd8b/mxfklym65hi.webp",
+   "side": "",
+   "below": ""
   }
  ],
- "updated": "2026-12-09 11:29"
+ "updated": "2026-12-09 11:30"
 }

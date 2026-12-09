@@ -847,6 +847,19 @@
   "text": "首次儲值購買活動禮包可直升 V1、取消彈出廣告，並按天領取金幣。贈出禮包金幣須滿足玩分條件。\n\n紀錄時這一檔的數值為：NT$30；第 1～7 天依序 300、300、900、300、300、300、900 萬，對應 100%、100%、300%、100%、100%、100%、300%。活動標示總加贈 1,000%。  "
  },
  {
+  "id": "mxfkjdih-gd8b",
+  "brand": "明星三缺一",
+  "name": "任務進度包",
+  "type": "其他儲值",
+  "tags": [],
+  "summary": "800%回饋(任務)",
+  "date": "2026-12-09",
+  "cover": "images/mxfkjdih-gd8b/mxfkkipmaq1.webp",
+  "imgCount": 3,
+  "updated": "2026-12-09 11:30",
+  "text": "        "
+ },
+ {
   "id": "mxfkiojn-xrik",
   "brand": "明星三缺一",
   "name": "彈窗禮包",
@@ -858,19 +871,6 @@
   "imgCount": 1,
   "updated": "2026-12-09 11:28",
   "text": "最右邊600那個鈕會一直放大縮小  "
- },
- {
-  "id": "mxfkjdih-gd8b",
-  "brand": "明星三缺一",
-  "name": "新手進度包",
-  "type": "其他儲值",
-  "tags": [],
-  "summary": "800%回饋(任務)",
-  "date": "2026-12-09",
-  "cover": "images/mxfkjdih-gd8b/mxfkkipmaq1.webp",
-  "imgCount": 2,
-  "updated": "2026-12-09 11:29",
-  "text": "     "
  },
  {
   "id": "mx8plxu1-a5gq",
