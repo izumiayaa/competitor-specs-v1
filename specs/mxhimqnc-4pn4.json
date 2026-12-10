@@ -1,0 +1,30 @@
+{
+ "id": "mxhimqnc-4pn4",
+ "brand": "金猴爺",
+ "name": "專屬嚮導",
+ "type": "其他功能",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-10",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxhimqnc-4pn4/mxhinsyeu1n.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhimqnc-4pn4/mxhinsyn57z.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhimqnc-4pn4/mxhinsz3mq7.webp",
+   "side": "他會先送你一次小禮物",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-10 20:11"
+}
