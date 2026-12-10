@@ -1,0 +1,48 @@
+{
+ "id": "mxhihe6k-k2ju",
+ "brand": "金猴爺",
+ "name": "可付費升級任務(通行證)",
+ "type": "任務系統",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-10",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimonsb25.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimoo3s1m.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimooedm6.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimoozpub.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimop9rp5.webp",
+   "side": "可限公會玩家參加",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhihe6k-k2ju/mxhimopis2b.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-10 20:10"
+}
