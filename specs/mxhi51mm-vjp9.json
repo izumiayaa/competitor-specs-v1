@@ -1,0 +1,24 @@
+{
+ "id": "mxhi51mm-vjp9",
+ "brand": "老子",
+ "name": "儲值加碼送",
+ "type": "累積儲值",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-10",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxhi51mm-vjp9/mxhi68iqp6y.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxhi51mm-vjp9/mxhi68j3k58.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-10 19:57"
+}
