@@ -87,7 +87,8 @@
    "group": "帳號價值",
    "items": [
     "VIP",
-    "成就系統"
+    "成就系統",
+    "頭像"
    ]
   }
  ],
@@ -103,5 +104,5 @@
   "換皮"
  ],
  "pagesUrl": "https://izumiayaa.github.io/competitor-specs-v1/",
- "rev": 38
+ "rev": 39
 }
