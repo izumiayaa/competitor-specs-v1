@@ -1,0 +1,18 @@
+{
+ "id": "mxhftoe4-clxr",
+ "brand": "星城",
+ "name": "聊天室",
+ "type": "遊戲大廳",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-10",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxhftoe4-clxr/mxhftym08dz.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-10 18:52"
+}

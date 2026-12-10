@@ -29,25 +29,25 @@
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/a12ae88f4svn.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n每升一級得 1 顆寶石。可用寶石兌換扭蛋，較高階扭蛋需要較多寶石；機台內容不定期更新。"
   },
   {
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/a12aef352qyf.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n本獎池有黃金謎城至尊廳 5 星威力卡＋、威力卡、遊戲獎勵卡，以及至尊廳 5 星倍率卡（2／3／5 倍，10 或 20 場）。寶石獎額為 24,000／80,000／240,000；遊戲幣為 2,400,000／8,000,000／24,000,000。"
   },
   {
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/a12b0654cpsm.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n本獎池有黃金謎城至尊廳 1～5 星威力卡＋、威力卡及遊戲獎勵卡，以及至尊廳 1～5 星倍率卡（2／3／5 倍，10 或 20 場）。寶石 13,500／45,000／135,000；遊戲幣 1,350,000／4,500,000／13,500,000。"
   },
   {
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/a12b1e35eikk.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n本獎池有黃金謎城至尊廳 1～5 星威力卡＋或威力卡。寶石 45,000／150,000／450,000；遊戲幣 4,500,000／15,000,000／45,000,000。"
   },
   {
    "t": "pair",
@@ -63,19 +63,19 @@
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/mx8q5cn5ekn.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n扭蛋可抽強力道具卡、金幣或寶石。"
   },
   {
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/mx8q5cnso05.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n玩家升級或參與活動可獲得抽扭蛋所需的寶石。"
   },
   {
    "t": "pair",
    "img": "images/m3fda16bb-9m6a/mx8q5cp4o9n.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n玩家消耗寶石兌換扭蛋，每個廳館價格不同。畫面中傳奇廳星星扭蛋每抽 22,000 寶石。"
   }
  ],
  "source": "舊表匯入",

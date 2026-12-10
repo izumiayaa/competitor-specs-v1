@@ -27,7 +27,7 @@
    "t": "pair",
    "img": "images/m3fda1743-i0fv/a12625d6bokz.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n炸物收納籃售 30 點。購買後完成一個炸物會自動製作下一個，每個製作爐最多存 3 個。已存成品以泡泡表示，可一次領取。"
   },
   {
    "t": "pair",
@@ -45,7 +45,7 @@
    "t": "pair",
    "img": "images/m3fda1743-i0fv/a126a7e52lty.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n香包收納庫售 30 點。購買後每個製作爐最多存 3 個香包，已存香包以泡泡表示，可一次領取。"
   }
  ],
  "source": "舊表匯入",

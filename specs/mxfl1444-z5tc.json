@@ -17,7 +17,7 @@
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgij6ef.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n進入遊樂園小遊戲需消耗門票。倒數結束免費獲 1 張；手機版玩家持有 0 張時可看廣告得 1 張，也可花鑽石購票。紀錄時這一檔的數值為：免費票持有上限 V0 為 2 張，V1～V13 為 5 張。各小遊戲排行榜每日中午 12:00 重置。"
   },
   {
    "t": "pair",
@@ -29,31 +29,31 @@
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgjh432.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n玩家在遊樂園選擇小遊戲，進入前可查看該遊戲的玩法及門票費用。"
   },
   {
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgjtfgv.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n「麻將對對碰」每次進入扣 1 張門票，門票不足無法進入。玩家以 3 個同花色消除，目標為清空盤面。"
   },
   {
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgk47l0.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n玩家可查看目前門票張數、持有上限及距離下次免費補票的時間。"
   },
   {
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgkf02u.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n倒數結束補發 1 張門票，點選加號可查看其他取得方式。"
   },
   {
    "t": "pair",
    "img": "images/mxfl1444-z5tc/mxflbgkq00b.webp",
    "side": "",
-   "below": ""
+   "below": "### INFO｜規則文字\n\n完成遊樂園引導可獲贈入場門票，供玩家開始遊玩。"
   }
  ],
  "updated": "2026-12-09 11:50"
