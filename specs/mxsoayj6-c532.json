@@ -1,0 +1,78 @@
+{
+ "id": "mxsoayj6-c532",
+ "brand": "豪神",
+ "name": "飛龍在天",
+ "type": "格子地圖",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-18",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxuv29p.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxv4svz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxvbrig.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxvihr1.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxvqo9v.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxvxjxz.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxw6y7w.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxwf27r.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxwpqkg.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxx00ir.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxsoayj6-c532/mxsocxx9dv4.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-18 15:36"
+}
