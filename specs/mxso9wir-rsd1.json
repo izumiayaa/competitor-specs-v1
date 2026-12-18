@@ -1,0 +1,36 @@
+{
+ "id": "mxso9wir-rsd1",
+ "brand": "豪神",
+ "name": "優惠尋寶",
+ "type": "累積儲值",
+ "tags": [],
+ "summary": "",
+ "date": "2026-12-18",
+ "blocks": [
+  {
+   "t": "pair",
+   "img": "images/mxso9wir-rsd1/mxsoamvh35l.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxso9wir-rsd1/mxsoamvntfn.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxso9wir-rsd1/mxsoamvua7a.webp",
+   "side": "",
+   "below": ""
+  },
+  {
+   "t": "pair",
+   "img": "images/mxso9wir-rsd1/mxsoamw2iwa.webp",
+   "side": "",
+   "below": ""
+  }
+ ],
+ "updated": "2026-12-18 15:34"
+}

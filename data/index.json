@@ -2480,6 +2480,19 @@
   "text": "每日累積儲值達標可分段領補給，當天完成指定數量的任務另領道具。\n\n紀錄時這一檔的數值為：儲 150 得 160 金幣，儲 500 得道具卡及 300 金幣，儲 800 得 700 金幣；完成 4 項另有卡片獎勵。  "
  },
  {
+  "id": "mxso9wir-rsd1",
+  "brand": "豪神",
+  "name": "優惠尋寶",
+  "type": "累積儲值",
+  "tags": [],
+  "summary": "",
+  "date": "2026-12-18",
+  "cover": "images/mxso9wir-rsd1/mxsoamvh35l.webp",
+  "imgCount": 4,
+  "updated": "2026-12-18 15:34",
+  "text": "           "
+ },
+ {
   "id": "m3fda17ba-y4bl",
   "brand": "豪神",
   "name": "儲值轉盤",
