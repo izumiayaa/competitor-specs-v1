@@ -162,11 +162,16 @@ function cardHTML(s) {
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1) || '/');
   const parts = h.split('/').filter(Boolean);
+  const slots = parts[0] === 'slots' && S.edit;
+  document.body.classList.toggle('slot-page', slots);
+  $('#newSpec').hidden = !S.edit || slots;
+  $('#search').hidden = slots;
   $$('.top nav a').forEach(a => a.classList.toggle('on',
     (a.dataset.nav === 'home' && parts.length === 0) || a.dataset.nav === parts[0]));
   window.scrollTo(0, 0);
   document.body.classList.remove('editing');
   document.body.classList.toggle('page-home', parts.length === 0);  // 矩陣頁：整頁不捲，只捲表格
+  if (slots) return slotView(parts[1], parts[2]);
   if (parts[0] === 'spec' && parts[1]) return viewSpec(parts[1]);
   if (parts[0] === 'type' && parts[1]) return viewType(parts.slice(1).join('/'));
   if (parts[0] === 'recent') return viewRecent();
@@ -180,7 +185,7 @@ window.addEventListener('hashchange', async () => {
   if (S.dirty) {
     const target = location.hash;
     S.skipHash = true; location.hash = S.lastHash;   // 先留在原頁，等使用者決定
-    const ok = await ask('這份規格還有沒上傳的修改，離開的話這些修改會消失。', { title: '要離開這頁嗎？', okText: '放棄修改並離開', cancelText: '留下來', danger: true });
+    const ok = await ask('還有未儲存的修改，離開後會消失。', { title: '要離開這頁嗎？', okText: '放棄修改並離開', cancelText: '留下來', danger: true });
     if (!ok) return;
     S.dirty = false; location.hash = target; return;
   }
@@ -969,6 +974,7 @@ async function loadIndex() { S.index = await getJSON('data/index.json', []); }
   badge.classList.toggle('edit', S.edit);
   $('#newSpec').hidden = !S.edit;
   $('#navSettings').hidden = !S.edit;
+  $('#slotNav').hidden = !S.edit;
   $('#newSpec').onclick = () => { location.hash = '#/new'; };
   route();
 })();

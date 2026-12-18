@@ -1,0 +1,35 @@
+.slot-page #newSpec,.slot-page #search{display:none}
+.sl{max-width:1200px;margin:auto;overflow-wrap:anywhere}
+.sl h1{font-size:25px;margin:0 auto 0 0}
+.sl h2{font-size:18px;margin:26px 0 12px}
+.sl small{font-size:13px;font-weight:400;color:var(--ink-3)}
+.sl a:not(.btn){color:var(--accent);text-decoration:none}
+.sl-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.sl input,.sl textarea,.sl select{display:block;font:inherit;width:100%;background:white;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
+.sl input[type=file]{margin-top:10px;border-style:dashed}
+.sl textarea{resize:vertical}
+.sl label{font-weight:500}
+.sl label>*{margin-top:6px;font-weight:400}
+.sl-row input,.sl-row select{width:auto;max-width:100%}
+.sl-row input{flex:1 1 200px}
+.sl-tools{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sl-tools .btn{min-height:39px}
+.sl-cards,.sl-grid,.sl-fields{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,204px),1fr))}
+.sl-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));margin:16px 0}
+.sl-grid:empty{display:none}
+.sl-cards a,.sl article{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sl article{padding:18px}
+.sl .sl-cards a{color:var(--ink-2);font-size:13px}
+.sl-cards a:hover{border-color:var(--accent);box-shadow:0 4px 14px #3322110d}
+.sl-cards b{display:block;font-size:17px;color:var(--ink);margin:3px 0}
+.sl-cards section{padding:12px}
+.sl-cover{aspect-ratio:16/10;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:44px;overflow:hidden}
+.sl img,.sl video{display:block;width:100%;max-height:380px;object-fit:contain}
+.sl-cover img{height:100%;min-height:0;object-fit:cover}
+.sl-grid article div{white-space:pre-wrap;margin-top:8px}
+.sl-grid section input{margin:8px 0}
+.sl span{display:inline-block;border-radius:16px;background:var(--accent-soft);color:var(--accent);padding:3px 12px}
+.sl .sl-empty{text-align:center;padding:56px 16px}
+.sl-empty h2{margin:0}
+.sl-empty p{color:var(--ink-2);margin-bottom:22px}
+@media(max-width:600px){.sl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-tools{gap:5px}.sl-tools .btn{font-size:12px;padding:5px}.sl h1{font-size:20px}}

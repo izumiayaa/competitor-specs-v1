@@ -11,10 +11,22 @@ import subprocess
 import threading
 import time
 import webbrowser
+import uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SLOT_DIR = os.path.join(os.path.dirname(ROOT), "老虎機試玩紀錄")
+SLOT_DB = os.path.join(SLOT_DIR, "games.json")
+slot_lock = threading.Lock()
+media_types = {"image/webp":"webp", "video/mp4":"mp4", "video/webm":"webm", "video/quicktime":"mov"}
+
+
+def slot_data():
+    if not os.path.exists(SLOT_DB):
+        return {"rev": 0, "games": []}
+    with open(SLOT_DB, encoding="utf-8") as f:
+        return json.load(f)
 PORT = int(os.environ.get("PORT") or (os.sys.argv[os.sys.argv.index("--port") + 1] if "--port" in os.sys.argv else 8790))
 SPECS = os.path.join(ROOT, "specs")
 IMAGES = os.path.join(ROOT, "images")
@@ -146,6 +158,41 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        if u.path.startswith("/api/slots"):
+            if not self.local_only():
+                return
+            if u.path == "/api/slots":
+                return self.send_json(slot_data())
+            name = u.path.split("/")[-1]
+            path = os.path.join(SLOT_DIR, name)
+            if not re.fullmatch(r"[a-f0-9]{32}\.(webp|mp4|webm|mov)", name) or not os.path.isfile(path):
+                return self.send_error(404)
+            with open(path, "rb") as f:
+                size = os.fstat(f.fileno()).st_size
+                start, end = 0, size - 1
+                part = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+                if part:
+                    start = int(part[1])
+                    end = min(end, int(part[2] or end))
+                    if start > end:
+                        return self.send_error(416)
+                    f.seek(start)
+                left = end - start + 1
+                self.send_response(206 if part else 200)
+                self.send_header("Accept-Ranges", "bytes")
+                if part:
+                    self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.send_header("Content-Type", self.guess_type(path))
+                self.send_header("Content-Length", str(left))
+                self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+                self.end_headers()
+                while left:
+                    chunk = f.read(min(left, 1048576))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+            return
         if u.path == "/api/ping":
             return self.send_json({"edit": True})
         if u.path == "/api/push-status":
@@ -157,6 +204,42 @@ class Handler(SimpleHTTPRequestHandler):
             return
         u = urlparse(self.path)
         q = parse_qs(u.query)
+        if u.path == "/api/slots/media":
+            ext = media_types.get(self.headers.get_content_type())
+            left = int(self.headers.get("Content-Length", 0))
+            if not ext or left <= 0:
+                return self.send_error(400)
+            os.makedirs(SLOT_DIR, exist_ok=True)
+            name = uuid.uuid4().hex + "." + ext
+            with open(os.path.join(SLOT_DIR, name), "xb") as f:
+                while left:
+                    chunk = self.rfile.read(min(left, 1048576))
+                    if not chunk:
+                        return self.send_error(400)
+                    f.write(chunk)
+                    left -= len(chunk)
+            return self.send_json({"name": name})
+        if u.path == "/api/slots":
+            req = json.loads(self.body())
+            with slot_lock:
+                data = slot_data()
+                if req.get("rev") != data["rev"]:
+                    return self.send_json({"error": "stale"}, 409)
+                game = req["game"]
+                sid = game["id"]
+                if not ID_RE.fullmatch(sid):
+                    return self.send_error(400)
+                games = [g for g in data["games"] if g["id"] != sid]
+                links = game["links"] if not req.get("remove") else {}
+                for g in games:
+                    if g["id"] in links:
+                        g["links"][sid] = links[g["id"]]
+                    else:
+                        g["links"].pop(sid, None)
+                if not req.get("remove"):
+                    games.append(game)
+                write_json(SLOT_DB, {"rev": data["rev"] + 1, "games": games})
+            return self.send_json({"ok": True})
         if u.path == "/api/image":
             sid = q.get("spec", [""])[0]
             name = q.get("name", [""])[0]
