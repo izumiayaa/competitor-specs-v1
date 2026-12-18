@@ -2,7 +2,7 @@
 'use strict';
 
 const S = {
-  edit: false,
+  edit: false, gridAdd: false,  // gridAdd：矩陣的「編輯模式」，點格子新增
   meta: { brands: [], types: [], tags: [], pagesUrl: '' },
   index: [],
   tagFilter: new Set(),
@@ -160,8 +160,9 @@ function cardHTML(s) {
 
 /* ---------- 路由 ---------- */
 async function route() {
-  const h = decodeURIComponent(location.hash.slice(1) || '/');
-  const parts = h.split('/').filter(Boolean);
+  const [path, query] = (location.hash.slice(1) || '/').split('?');
+  const parts = decodeURIComponent(path).split('/').filter(Boolean);
+  const preset = Object.fromEntries(new URLSearchParams(query || ''));  // 從矩陣格子帶來的欄位
   const slots = parts[0] === 'slots' && S.edit;
   document.body.classList.toggle('slot-page', slots);
   $('#newSpec').hidden = !S.edit || slots;
@@ -171,13 +172,13 @@ async function route() {
   window.scrollTo(0, 0);
   document.body.classList.remove('editing');
   document.body.classList.toggle('page-home', parts.length === 0);  // 矩陣頁：整頁不捲，只捲表格
-  if (slots) return slotView(parts[1], parts[2]);
+  if (slots) return slotView(parts[1], parts[2], preset);
   if (parts[0] === 'spec' && parts[1]) return viewSpec(parts[1]);
   if (parts[0] === 'type' && parts[1]) return viewType(parts.slice(1).join('/'));
   if (parts[0] === 'recent') return viewRecent();
   if (parts[0] === 'settings' && S.edit) return viewSettings();
   if (parts[0] === 'edit' && parts[1] && S.edit) return startEdit(parts[1]);
-  if (parts[0] === 'new' && S.edit) return startNew();
+  if (parts[0] === 'new' && S.edit) return startNew(preset);
   return viewHome();
 }
 window.addEventListener('hashchange', async () => {
@@ -195,6 +196,25 @@ window.addEventListener('hashchange', async () => {
 });
 window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
+/* ---------- 矩陣的編輯模式：平台矩陣與老虎機矩陣共用 ---------- */
+const gridToggle = () => S.edit
+  ? `<button class="btn small ${S.gridAdd ? 'primary' : ''}" id="gridAdd" aria-pressed="${S.gridAdd}">${S.gridAdd ? '✓ 編輯模式：點格子新增' : '編輯模式'}</button>` : '';
+const gridLink = (href, label) => S.edit && S.gridAdd
+  ? `<a class="cell-add" href="${esc(href)}" title="${esc(label)}" aria-label="${esc(label)}">＋</a>` : '';
+function bindGrid(rerender) {
+  const btn = $('#gridAdd');
+  if (btn) btn.onclick = () => {
+    const { scrollLeft = 0, scrollTop = 0 } = $('.matrix-wrap') || {};
+    S.gridAdd = !S.gridAdd; rerender();
+    const w = $('.matrix-wrap'); if (w) { w.scrollLeft = scrollLeft; w.scrollTop = scrollTop; }
+    $('#gridAdd')?.focus();
+  };
+  // 整格都可以點；點到既有項目的連結時照常開啟那一份
+  $$('.matrix.adding td').forEach(td => td.onclick = e => {
+    if (!e.target.closest('a')) $('.cell-add', td)?.click();
+  });
+}
+
 /* ---------- 首頁：覆蓋率矩陣 ---------- */
 function viewHome() {
   document.title = '慶宜的競品規格庫';
@@ -211,11 +231,12 @@ function viewHome() {
       let cells = '';
       for (const b of brands) {
         const list = inType.filter(s => s.brand === b);
-        if (!list.length) { cells += '<td class="empty"></td>'; continue; }
+        const add = gridLink('#/new?' + new URLSearchParams({ brand: b, type: type === '（未分類）' ? '' : type }), `新增規格：${b}｜${type}`);
+        if (!list.length) { cells += `<td class="empty">${add}</td>`; continue; }
         cells += '<td>' + list.map(s => {
           const cls = ['cell-item', s.imgCount ? '' : 'noimg', filtering() ? (matches(s) ? 'hit' : 'dim') : ''].join(' ');
           return `<a class="${cls}" href="#/spec/${s.id}" title="${esc(s.summary || s.name)}">${esc(s.name)}</a>`;
-        }).join('') + '</td>';
+        }).join('') + add + '</td>';
       }
       const brandCnt = new Set(inType.map(s => s.brand)).size;
       body += `<tr><th class="rowh"><span class="grouptag">${esc(g.group.split('／')[0])}</span><a href="#/type/${encodeURIComponent(type)}">${esc(type)}</a><span class="cnt">${brandCnt}/${brands.length}</span></th>${cells}</tr>`;
@@ -224,12 +245,13 @@ function viewHome() {
   }
   app.innerHTML = `
     ${brandFilterHTML()}
-    <div class="sub" style="margin:-6px 0 12px">${filtering() ? `搜尋符合 ${shown.length} 筆　·　` : ''}顯示 ${brands.length} 個平台、${shown.length} 份規格　·　灰字＝還沒有截圖；點類型名稱可並排比較</div>
-    <div class="matrix-wrap"><table class="matrix">
+    <div class="sub" style="margin:-6px 0 12px">${gridToggle()} ${filtering() ? `搜尋符合 ${shown.length} 筆　·　` : ''}顯示 ${brands.length} 個平台、${shown.length} 份規格　·　灰字＝還沒有截圖；點類型名稱可並排比較</div>
+    <div class="matrix-wrap"><table class="matrix ${S.edit && S.gridAdd ? 'adding' : ''}">
       <thead><tr><th class="rowh">功能類型</th>${brands.map(b => `<th>${esc(b)}</th>`).join('')}</tr></thead>
       <tbody>${rows || `<tr><td colspan="${brands.length + 1}" class="notice">沒有符合的規格</td></tr>`}</tbody>
     </table></div>`;
   bindBrandFilter(viewHome);
+  bindGrid(viewHome);
 }
 
 /* ---------- 分類樹工具 ---------- */
@@ -651,10 +673,11 @@ async function startEdit(id) {
   S.pending = {}; S.active = -1; S.replaceIdx = -1; S.dirty = false;
   renderEditor();
 }
-function startNew() {
-  S.draft = { id: newId(), brand: '', name: '', type: '', tags: [], summary: '', date: today(), blocks: [] };
-  S.isNew = true; S.editGroup = ''; S.pending = {}; S.active = -1; S.replaceIdx = -1; S.dirty = false;
+function startNew({ brand = '', type = '' } = {}) {
+  S.draft = { id: newId(), brand, name: '', type, tags: [], summary: '', date: today(), blocks: [] };
+  S.isNew = true; S.editGroup = groupOf(type); S.pending = {}; S.active = -1; S.replaceIdx = -1; S.dirty = false;
   renderEditor();
+  if (brand) $('#fName').focus();  // 平台與類別已由格子帶入，直接打名稱
 }
 const markDirty = () => { S.dirty = true; const h = $('.savebar .hint'); if (h) h.textContent = '有未上傳的修改'; };
 

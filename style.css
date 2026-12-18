@@ -102,6 +102,12 @@ table.matrix { border-collapse: separate; border-spacing: 0; min-width: 100%; }
 .cell-item.noimg { color: #7d796f; }
 .cell-item.dim { display: none; }
 .cell-item.hit { background: var(--hl); }
+#gridAdd { margin-right: 8px; }
+/* 編輯模式：整格可點，＋ 平常淡、滑過變明顯 */
+.matrix.adding td { cursor: pointer; }
+.matrix.adding td:hover { background: var(--accent-soft); }
+.cell-add { display: block; text-align: center; text-decoration: none; color: var(--ink-3); border-radius: 6px; line-height: 1.45; }
+.matrix.adding td:hover .cell-add, .cell-add:focus-visible { color: var(--accent); font-weight: 700; }
 
 /* ---------- 卡片 ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
